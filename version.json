@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1",
-  "notes": "Fixed real Firebase Auth & Password Reset link, added official ALPHA launcher icon, and synced Kotlin BOM build config.",
+  "version": "1.0.2",
+  "notes": "Added smart in-app & Android back button navigation with exit-exam confirmation, persistent auto-login across restarts, and a clear bottom Logout option.",
   "apkUrl": "",
   "forceUpdate": false
 }
