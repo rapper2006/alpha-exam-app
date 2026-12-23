@@ -12,5 +12,5 @@ window.ALPHA_FIREBASE_CONFIG = {
 
 // In-App Update Checker Configuration
 // Auto update popup URL connected to rapper2006/alpha-exam-app:
-window.ALPHA_APP_VERSION = "1.0.0";
+window.ALPHA_APP_VERSION = "1.0.1";
 window.ALPHA_UPDATE_CHECK_URL = "https://raw.githubusercontent.com/rapper2006/alpha-exam-app/main/version.json";
