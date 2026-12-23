@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "notes": "Initial release with 180 mock sets (18,000 questions) and 8 study PDFs.",
+  "version": "1.0.1",
+  "notes": "Fixed real Firebase Auth & Password Reset link, added official ALPHA launcher icon, and synced Kotlin BOM build config.",
   "apkUrl": "",
   "forceUpdate": false
 }
