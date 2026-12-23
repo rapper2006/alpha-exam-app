@@ -771,6 +771,17 @@ body.in-exam #pv-replay-intro { display: none !important; }
     </div>
   </div>
 
+  <!-- CUSTOM EXIT EXAM CONFIRM MODAL -->
+  <div id="exit-exam-modal" style="position:fixed;inset:0;z-index:11500;background:rgba(15,23,42,0.55);display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;color:#0f172a;border-radius:18px;padding:20px;width:100%;max-width:330px;box-shadow:0 18px 45px rgba(0,0,0,0.28);text-align:center;">
+      <h3 style="margin:0 0 8px;font-size:1.1rem;font-weight:800;">Exit Exam?</h3>
+      <p style="margin:0 0 16px;font-size:0.9rem;color:#475569;line-height:1.45;">Your current exam progress will be lost if you go back to Home.</p>
+      <div style="display:flex;gap:10px;">
+        <button id="exit-exam-stay" type="button" class="btn btn-outline" style="flex:1;">Stay</button>
+        <button id="exit-exam-leave" type="button" class="btn btn-danger" style="flex:1;">Exit to Home</button>
+      </div>
+    </div>
+  </div>
   <!-- CUSTOM IN-APP SUBMIT CONFIRM MODAL (works in Canvas & Android WebView) -->
   <div id="submit-confirm-modal" style="position:fixed;inset:0;z-index:11000;background:rgba(15,23,42,0.55);display:none;align-items:center;justify-content:center;padding:18px;">
     <div style="background:#fff;color:#0f172a;border-radius:18px;padding:20px;width:100%;max-width:340px;box-shadow:0 18px 45px rgba(0,0,0,0.28);text-align:center;">
@@ -909,7 +920,10 @@ body.in-exam #pv-replay-intro { display: none !important; }
       <!-- HISTORY TAB -->
       <section id="tab-history" class="tab-panel hidden">
         <div class="section-row">
-          <h2 data-i18n="historyTitle">Exam History & Progress</h2>
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <button type="button" class="icon-btn btn-tab-back" title="Back" aria-label="Back" style="width:32px;height:32px;font-size:1.05rem;flex-shrink:0;">←</button>
+            <h2 data-i18n="historyTitle" style="margin:0;">Exam History & Progress</h2>
+          </div>
           <select id="history-filter" class="select-sm">
             <option value="all">All Exams</option>
             <option value="groupd">RRB Group D</option>
@@ -923,7 +937,10 @@ body.in-exam #pv-replay-intro { display: none !important; }
 
       <!-- MEMORY REVISION TAB (1 / 3 / 7 DAYS) -->
       <section id="tab-revision" class="tab-panel hidden">
-        <h2 data-i18n="revisionTitle">Memory Revision (1 / 3 / 7 Days)</h2>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <button type="button" class="icon-btn btn-tab-back" title="Back" aria-label="Back" style="width:32px;height:32px;font-size:1.05rem;flex-shrink:0;">←</button>
+          <h2 data-i18n="revisionTitle" style="margin:0;">Memory Revision (1 / 3 / 7 Days)</h2>
+        </div>
         <p class="muted" data-i18n="revisionSub">Wrong questions resurface automatically after 1, 3, and 7 days.</p>
         <div id="revision-buckets" class="revision-grid"></div>
       </section>
@@ -931,7 +948,10 @@ body.in-exam #pv-replay-intro { display: none !important; }
       <!-- STUDY MATERIALS TAB -->
       <section id="tab-materials" class="tab-panel hidden">
         <div class="section-row">
-          <h2 data-i18n="materialsTitle">Study Materials</h2>
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <button type="button" class="icon-btn btn-tab-back" title="Back" aria-label="Back" style="width:32px;height:32px;font-size:1.05rem;flex-shrink:0;">←</button>
+            <h2 data-i18n="materialsTitle" style="margin:0;">Study Materials</h2>
+          </div>
           <select id="materials-filter" class="select-sm">
             <option value="all">All</option>
             <option value="groupd">RRB Group D</option>
@@ -940,6 +960,15 @@ body.in-exam #pv-replay-intro { display: none !important; }
           </select>
         </div>
         <div id="materials-list" class="materials-grid"></div>
+      </section>
+
+      <!-- ACCOUNT / LOGOUT FOOTER -->
+      <section class="card" style="margin-top:20px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;">
+        <div style="min-width:0;">
+          <div id="home-account-name" style="font-weight:700;font-size:0.92rem;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Signed in</div>
+          <div id="home-account-email" class="muted small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Stay logged in on this device</div>
+        </div>
+        <button type="button" id="btn-logout-bottom" class="btn btn-sm btn-outline" style="color:#dc2626;border-color:#fca5a5;flex-shrink:0;">Log Out</button>
       </section>
     </div>
   </div>
@@ -996,9 +1025,12 @@ body.in-exam #pv-replay-intro { display: none !important; }
   <!-- EXAM HALL FULLSCREEN MODE -->
   <div id="screen-exam" class="screen exam-screen hidden">
     <header class="exam-topbar">
-      <div class="exam-meta">
-        <div id="exam-header-title" class="exam-title">RRB Group D</div>
-        <div id="exam-header-section" class="exam-sub">General Science</div>
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <button type="button" id="btn-exam-back" class="icon-btn" title="Back to Home" aria-label="Back" style="flex-shrink:0;width:34px;height:34px;font-size:1.1rem;">←</button>
+        <div class="exam-meta" style="min-width:0;">
+          <div id="exam-header-title" class="exam-title">RRB Group D</div>
+          <div id="exam-header-section" class="exam-sub">General Science</div>
+        </div>
       </div>
       <div class="exam-controls">
         <div class="lang-toggle compact" id="exam-lang-bar"></div>
@@ -1060,7 +1092,8 @@ body.in-exam #pv-replay-intro { display: none !important; }
   <!-- POST-EXAM ANALYTICS DASHBOARD -->
   <div id="screen-result" class="screen hidden">
     <header class="app-header">
-      <div class="brand-lockup">
+      <div class="brand-lockup" style="gap:8px;">
+        <button type="button" id="btn-result-back" class="icon-btn" title="Back to Home" aria-label="Back" style="width:34px;height:34px;font-size:1.1rem;flex-shrink:0;">←</button>
         <div class="logo-badge sm"><img src="assets/alpha_logo.png" alt="ALPHA logo"></div>
         <div>
           <div class="brand-title" id="res-exam-title">Result Dashboard</div>
@@ -1365,6 +1398,18 @@ window.ALPHA_STUDY_MATERIALS = [
       try {
         if (!firebase.apps.length) firebase.initializeApp(cfg);
         fbAuth = firebase.auth();
+        if (window.firebase.auth && firebase.auth.Auth && firebase.auth.Auth.Persistence) {
+          fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+        }
+        fbAuth.onAuthStateChanged(u => {
+          if (u && !state.user) {
+            state.user = { uid: u.uid, name: u.displayName || (u.email || "Student").split("@")[0], email: u.email || "", mode: "firebase" };
+            LS.set("alpha_user", state.user);
+            if (typeof enterHome === "function" && !$("screen-auth").classList.contains("hidden")) {
+              enterHome();
+            }
+          }
+        });
         try { fbDb = firebase.firestore(); } catch (fe) { console.warn("Firestore unavailable:", fe); }
         const note = document.getElementById("firebase-status-note");
         if (note) note.textContent = "Cloud sync & password reset link active (Firebase Spark).";
@@ -1542,8 +1587,13 @@ window.ALPHA_STUDY_MATERIALS = [
           audio.currentTime = 0;
         } catch {}
       }
-      if (overlay) overlay.classList.add("fade-out");
-      setTimeout(() => overlay.remove(), 650);
+      if (overlay) {
+        overlay.classList.add("fade-out");
+        setTimeout(() => { try { overlay.remove(); } catch {} }, 650);
+      }
+      if (!state.user) {
+        state.user = LS.get("alpha_user", null);
+      }
       if (state.user) {
         enterHome();
       } else {
@@ -1713,7 +1763,7 @@ window.ALPHA_STUDY_MATERIALS = [
       enterHome();
     };
 
-    $("btn-logout").onclick = () => {
+    const doLogout = () => {
       if (fbAuth && state.user?.mode === "firebase") {
         fbAuth.signOut().catch(() => {});
       }
@@ -1721,12 +1771,122 @@ window.ALPHA_STUDY_MATERIALS = [
       LS.set("alpha_user", null);
       showScreen("screen-auth");
     };
+    $("btn-logout").onclick = doLogout;
+    if ($("btn-logout-bottom")) $("btn-logout-bottom").onclick = doLogout;
+
+    const showExitExamModal = () => {
+      const m = $("exit-exam-modal");
+      if (m) m.style.display = "flex";
+    };
+    const hideExitExamModal = () => {
+      const m = $("exit-exam-modal");
+      if (m) m.style.display = "none";
+    };
+    if ($("btn-exam-back")) $("btn-exam-back").onclick = showExitExamModal;
+    if ($("exit-exam-stay")) $("exit-exam-stay").onclick = hideExitExamModal;
+    if ($("exit-exam-leave")) {
+      $("exit-exam-leave").onclick = () => {
+        hideExitExamModal();
+        try { if (state.timerId) clearInterval(state.timerId); } catch {}
+        try { if (state.qTickId) clearInterval(state.qTickId); } catch {}
+        state.examSession = null;
+        enterHome();
+      };
+    }
+    if ($("exit-exam-modal")) {
+      $("exit-exam-modal").onclick = (e) => {
+        if (e.target && e.target.id === "exit-exam-modal") hideExitExamModal();
+      };
+    }
+
+    const tabHistory = ["exams"];
+    let lastBackPress = 0;
+    const goTab = (tabName, pushHistory = true) => {
+      const btn = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
+      if (!btn) return;
+      if (pushHistory && tabHistory[tabHistory.length - 1] !== tabName) {
+        tabHistory.push(tabName);
+        if (tabHistory.length > 20) tabHistory.shift();
+      }
+      btn.click();
+    };
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tName = btn.dataset.tab;
+        if (tName && !btn.dataset.alphaNoPush && tabHistory[tabHistory.length - 1] !== tName) {
+          tabHistory.push(tName);
+          if (tabHistory.length > 20) tabHistory.shift();
+        }
+      });
+    });
+    const goPrevTab = () => {
+      if (tabHistory.length > 1) {
+        tabHistory.pop();
+        const prev = tabHistory[tabHistory.length - 1] || "exams";
+        const btn = document.querySelector(`.nav-tab[data-tab="${prev}"]`);
+        if (btn) {
+          btn.dataset.alphaNoPush = "1";
+          btn.click();
+          delete btn.dataset.alphaNoPush;
+          return true;
+        }
+      }
+      const examsBtn = document.querySelector('.nav-tab[data-tab="exams"]');
+      const activeTab = document.querySelector(".nav-tab.active");
+      if (examsBtn && activeTab && activeTab.dataset.tab !== "exams") {
+        examsBtn.dataset.alphaNoPush = "1";
+        examsBtn.click();
+        delete examsBtn.dataset.alphaNoPush;
+        return true;
+      }
+      return false;
+    };
+    document.querySelectorAll(".btn-tab-back").forEach(b => {
+      b.onclick = () => goPrevTab();
+    });
+    if ($("btn-result-back")) {
+      $("btn-result-back").onclick = () => enterHome();
+    }
+    const showBackExitToast = () => {
+      const toast = $("alpha-back-toast");
+      if (!toast) return;
+      toast.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { toast.style.display = "none"; }, 2000);
+    };
+
+    window.__alphaHandleBack = () => {
+      const updM = $("alpha-update-modal");
+      if (updM && updM.style.display === "flex") { updM.style.display = "none"; return true; }
+      const subM = $("submit-confirm-modal");
+      if (subM && subM.style.display === "flex") { subM.style.display = "none"; return true; }
+      const exitM = $("exit-exam-modal");
+      if (exitM && exitM.style.display === "flex") { hideExitExamModal(); return true; }
+      const setM = $("modal-sets");
+      if (setM && !setM.classList.contains("hidden")) { setM.classList.add("hidden"); return true; }
+      const tgtM = $("modal-target");
+      if (tgtM && !tgtM.classList.contains("hidden")) { tgtM.classList.add("hidden"); return true; }
+      if (!$("screen-exam").classList.contains("hidden")) { showExitExamModal(); return true; }
+      if (!$("screen-result").classList.contains("hidden")) { enterHome(); return true; }
+      if (!$("screen-home").classList.contains("hidden")) {
+        if (goPrevTab()) return true;
+      }
+      const now = Date.now();
+      if (now - lastBackPress < 2000) {
+        return false;
+      }
+      lastBackPress = now;
+      showBackExitToast();
+      return true;
+    };
   }
 
   // ---- Home ----
   function enterHome() {
     showScreen("screen-home");
     $("welcome-user").textContent = `Hi, ${state.user?.name || "Student"}!`;
+    if ($("home-account-name")) $("home-account-name").textContent = state.user?.name || "Student";
+    if ($("home-account-email")) $("home-account-email").textContent = state.user?.email || "Offline mode";
     renderCountdownBanner();
     renderExamCards();
     renderHistory();
@@ -2648,5 +2808,6 @@ document.addEventListener("DOMContentLoaded", function() {
   })();
   </script>
 
+  <div id="alpha-back-toast" style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:13000;background:rgba(15,23,42,0.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:0.86rem;font-weight:600;display:none;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.28);white-space:nowrap;">Press back again to exit ALPHA</div>
 </body>
 </html>
