@@ -121,8 +121,15 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
+        if (webView != null) {
+            webView.evaluateJavascript(
+                "(function(){ try { return (window.__alphaHandleBack && window.__alphaHandleBack()) ? 'HANDLED' : 'EXIT'; } catch(e) { return 'EXIT'; } })()",
+                value -> {
+                    if (!"\"HANDLED\"".equals(value)) {
+                        MainActivity.super.onBackPressed();
+                    }
+                }
+            );
         } else {
             super.onBackPressed();
         }
