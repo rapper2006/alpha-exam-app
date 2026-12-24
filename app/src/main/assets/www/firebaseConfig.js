@@ -12,5 +12,8 @@ window.ALPHA_FIREBASE_CONFIG = {
 
 // In-App Update Checker Configuration
 // Auto update popup URL connected to rapper2006/alpha-exam-app:
-window.ALPHA_APP_VERSION = "1.0.2";
+window.ALPHA_APP_VERSION = "1.0.3";
 window.ALPHA_UPDATE_CHECK_URL = "https://raw.githubusercontent.com/rapper2006/alpha-exam-app/main/version.json";
+
+// Real Android Google Sign-In Web Client ID (paste from Firebase Console -> Auth -> Google -> Web SDK config)
+window.ALPHA_GOOGLE_WEB_CLIENT_ID = "121404605894-8vqvcennn7skohh91ps0g51l7i5jqc2p.apps.googleusercontent.com";
