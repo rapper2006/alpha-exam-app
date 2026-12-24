@@ -3936,7 +3936,7 @@ window.ALPHA_STUDY_MATERIALS = [
       }
       state.user = null;
       LS.set("alpha_user", null);
-      try { localStorage.removeItem("alpha_saved_exam_v1"); } catch (e) {}
+      try { localStorage.removeItem("alpha_saved_exam_v1"); localStorage.removeItem("alpha_my_invite_code"); localStorage.removeItem("alpha_my_invite_code_uid"); localStorage.removeItem("alpha_invite_count"); } catch (e) {}
       showScreen("screen-auth");
     };
     $("btn-logout").onclick = doLogout;
@@ -7561,8 +7561,9 @@ document.addEventListener("DOMContentLoaded", function() {
     const u = currentUserObj();
     if (!u || !u.uid) return "SIGN-UP-FIRST";
     let code = localStorage.getItem(INV_CODE_KEY);
-    if (code && /^ALP-[A-Z0-9]{4,10}$/.test(code)) {
-      // Ensure code stays registered in Firestore even after database resets
+    const codeUid = localStorage.getItem(INV_CODE_KEY + "_uid") || "";
+    if (code && /^ALP-[A-Z0-9]{4,10}$/.test(code) && codeUid === u.uid) {
+      // Ensure code stays registered in Firestore ONLY for its verified owner
       try {
         if (window.fbDb) {
           window.fbDb.collection("inviteCodes").doc(code).set({
@@ -7579,6 +7580,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const rand = Math.floor(1000 + Math.random() * 8999);
     code = "ALP-" + seed + rand;
     localStorage.setItem(INV_CODE_KEY, code);
+    localStorage.setItem(INV_CODE_KEY + "_uid", u.uid);
     // Register code in Firestore for real referral attribution
     try {
       const db = window.fbDb;
@@ -7607,7 +7609,7 @@ document.addEventListener("DOMContentLoaded", function() {
     db.collection("users").doc(u.uid).get().then(doc => {
       if (doc && doc.exists) {
         const data = doc.data() || {};
-        if (data.inviteCode) localStorage.setItem(INV_CODE_KEY, data.inviteCode);
+        if (data.inviteCode) { localStorage.setItem(INV_CODE_KEY, data.inviteCode); localStorage.setItem(INV_CODE_KEY + "_uid", u.uid); }
         if (typeof data.inviteCount === "number") {
           const prev = parseInt(localStorage.getItem(INV_COUNT_KEY) || "0", 10) || 0;
           localStorage.setItem(INV_COUNT_KEY, String(data.inviteCount));
@@ -7630,6 +7632,8 @@ document.addEventListener("DOMContentLoaded", function() {
     "alpha_saved_exam_v1",
     "alpha_profile_v1",
     "alpha_claimed_ranks_v1",
+    "alpha_my_invite_code",
+    "alpha_my_invite_code_uid",
     "alpha_invite_code",
     "alpha_invite_count"
   ];
@@ -7685,7 +7689,7 @@ document.addEventListener("DOMContentLoaded", function() {
               if (Array.isArray(d.claimedRanks)) {
                 localStorage.setItem("alpha_claimed_ranks_v1", JSON.stringify(d.claimedRanks));
               }
-              if (d.inviteCode) localStorage.setItem("alpha_invite_code", d.inviteCode);
+              if (d.inviteCode) { localStorage.setItem(INV_CODE_KEY, d.inviteCode); localStorage.setItem(INV_CODE_KEY + "_uid", newUser.uid); }
               if (typeof d.inviteCount === "number") localStorage.setItem("alpha_invite_count", String(d.inviteCount));
             }
             if (typeof window.__alphaRenderProfilePage === "function") window.__alphaRenderProfilePage();
