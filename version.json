@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "notes": "Added smart in-app & Android back button navigation with exit-exam confirmation, persistent auto-login across restarts, and a clear bottom Logout option.",
+  "version": "1.0.3",
+  "notes": "Added Dark Mode, Daily Streak Counter, Bookmark/Saved Hard Questions, and Share Result Card (WhatsApp Status + Friend Chat Share).",
   "apkUrl": "",
   "forceUpdate": false
 }
