@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALPHA — Govt Exam Mock Test App</title>
+  <meta name="description" content="18,000+ MCQs for RRB Group D, RRB NTPC (UG) & WBPSC Clerkship in EN, বাংলা & हिन्दी. Voice Reader, Pause & Resume, Mistake Vault & Live Analytics." />
+
+  <!-- Open Graph / WhatsApp / Telegram Branded Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ALPHA Exam App" />
+  <meta property="og:title" content="ALPHA — Govt Exam Mock Test App" />
+  <meta property="og:description" content="18,000+ MCQs for RRB Group D, NTPC (UG) & WBPSC Clerkship · EN / বাংলা / हिन्दी · Free Android APK" />
+  <meta property="og:url" content="https://rapper2006.github.io/alpha-exam-app/" />
+  <meta property="og:image" content="https://rapper2006.github.io/alpha-exam-app/alpha_logo.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ALPHA — Govt Exam Mock Test App" />
+  <meta name="twitter:description" content="18,000+ MCQs for RRB Group D, NTPC (UG) & WBPSC Clerkship · EN / বাংলা / हिन्दी" />
+  <meta name="twitter:image" content="https://rapper2006.github.io/alpha-exam-app/alpha_logo.png" />
+
+  <link rel="icon" href="alpha_logo.png" type="image/png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1e3a8a 0%, #0b1120 48%, #020617 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .wrap { width: 100%; max-width: 480px; }
+    .hero {
+      text-align: center;
+      padding: 28px 22px 24px;
+      border-radius: 26px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+      margin-bottom: 14px;
+    }
+    .brand { font-size: 30px; font-weight: 900; letter-spacing: 2px; line-height: 1; }
+    .byline { font-size: 11px; font-weight: 700; letter-spacing: 2.2px; color: #7dd3fc; margin-top: 6px; text-transform: uppercase; }
+    .tagline { font-size: 14.5px; color: #cbd5e1; line-height: 1.5; margin: 14px 0 18px; }
+    .version-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      font-size: 11.5px; font-weight: 800; margin-bottom: 16px;
+    }
+    .dl-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 15px 18px; border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+      color: #020617; font-size: 15.5px; font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.42);
+      transition: transform 0.14s ease;
+    }
+    .dl-btn:active { transform: scale(0.97); }
+    .install-note { font-size: 11.5px; color: #94a3b8; margin-top: 10px; line-height: 1.45; }
+
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+    .chip {
+      padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .c-gd { background: linear-gradient(135deg,#7f1d1d,#450a0a); border-color: #f59e0b; color: #fde68a; }
+    .c-nt { background: linear-gradient(135deg,#172554,#0c4a6e); border-color: #38bdf8; color: #e0f2fe; }
+    .c-cl { background: linear-gradient(135deg,#064e3b,#042f2e); border-color: #10b981; color: #a7f3d0; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .feat {
+      padding: 14px 12px; border-radius: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .feat b { display: block; font-size: 13px; margin-bottom: 3px; color: #f8fafc; }
+    .feat span { font-size: 11.5px; color: #94a3b8; line-height: 1.35; display: block; }
+
+    .support {
+      display: flex; gap: 10px; margin-top: 16px;
+    }
+    .sup-btn {
+      flex: 1; text-align: center; padding: 12px 10px; border-radius: 14px;
+      text-decoration: none; font-size: 13px; font-weight: 800; color: #fff;
+    }
+    .wa { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .tg { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    footer { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img class="logo" src="alpha_logo.png" alt="ALPHA Logo" />
+      <div class="brand">ALPHA</div>
+      <div class="byline">powered by SUBHA</div>
+      <p class="tagline">Smart MCQ Mock Test App for <strong>RRB Group D</strong>, <strong>NTPC (UG)</strong> &amp; <strong>WBPSC Clerkship</strong> — built for serious exam prep.</p>
+      <div class="version-pill">● Latest Release · v1.0.3 · Free Android APK</div>
+      <a class="dl-btn" href="https://github.com/rapper2006/alpha-exam-app/releases/latest">
+        ⬇ Download ALPHA APK
+      </a>
+      <p class="install-note">Tap Download → Open the APK file → Allow “Install from this source” if prompted.</p>
+      <div class="chips">
+        <span class="chip c-gd">RRB Group D</span>
+        <span class="chip c-nt">RRB NTPC (UG)</span>
+        <span class="chip c-cl">WBPSC Clerkship</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="feat"><b>18,000+ MCQs</b><span>60 full-length mock sets per exam board with live scoring.</span></div>
+      <div class="feat"><b>3 Languages</b><span>Instant switch between English, বাংলা &amp; हिन्दी anytime.</span></div>
+      <div class="feat"><b>Pause &amp; Resume</b><span>Auto-saves your exam even if you close or switch apps.</span></div>
+      <div class="feat"><b>Voice Reader</b><span>Listen to questions hands-free in EN, বাংলা &amp; हिन्दी.</span></div>
+      <div class="feat"><b>Mistake Vault</b><span>Spaced-repetition drills &amp; printable Mistake Sheet.</span></div>
+      <div class="feat"><b>Custom Quiz</b><span>Build quick 10–50 Q mocks by subject &amp; timer.</span></div>
+    </section>
+
+    <div class="support">
+      <a class="sup-btn wa" href="https://wa.me/917501127020?text=Hi%20Subha%2C%20I%20want%20help%20with%20the%20ALPHA%20Exam%20App." target="_blank" rel="noopener">WhatsApp Support</a>
+      <a class="sup-btn tg" href="https://t.me/Baby_rapper_18" target="_blank" rel="noopener">Telegram Channel</a>
+    </div>
+
+    <footer>© ALPHA Exam App · powered by SUBHA</footer>
+  </div>
+</body>
+</html>
