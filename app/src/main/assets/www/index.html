@@ -2808,10 +2808,7 @@ body.dark-mode .inv-code-val { color: #7dd3fc; }
           <span data-i18n="password">Password</span>
           <div class="pw-wrap"><input type="password" id="signup-password" required minlength="6" placeholder="Min 6 characters" /><button type="button" class="pw-eye-btn" data-toggle-pw="signup-password" aria-label="Toggle password visibility"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.43 10.43 0 0 1 12 4c7 0 11 7 11 7a21.7 21.7 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div>
         </label>
-        <label>
-          <span>Invite Code <small class="muted">(Optional)</small></span>
-          <input type="text" id="signup-invite-code" maxlength="16" placeholder="e.g. ALP-SUB8150" style="text-transform:uppercase;letter-spacing:0.6px;font-weight:700;" />
-        </label>
+
         <button type="submit" class="btn btn-primary full" data-i18n="createAccount">Create Account</button>
       </form>
 
@@ -2987,41 +2984,6 @@ body.dark-mode .inv-code-val { color: #7dd3fc; }
           </div>
           <p class="muted small" style="margin:-4px 0 10px 0;">Cross each milestone to unlock & claim an exclusive Profile Banner design.</p>
           <div id="pp-rank-grid" class="pp-rank-grid"></div>
-        </div>
-
-        <div class="pp-card pp-invite-card" id="pp-invite-card">
-          <div class="pp-sec-head">
-            <span class="pp-sec-title">🎁 Invite Friends &amp; Earn Gift</span>
-            <span id="pp-invite-count-pill" class="pill pill-accent">0 / 3 Joined</span>
-          </div>
-          <p class="muted small" style="margin:-4px 0 10px 0;">Invite 3 friends to unlock the exclusive animated <b>ALPHA Ambassador</b> profile banner!</p>
-
-          <div class="inv-code-box">
-            <div>
-              <div class="inv-code-lbl">YOUR INVITE CODE</div>
-              <div id="pp-my-invite-code" class="inv-code-val">ALP-ALPHA1</div>
-            </div>
-            <button type="button" id="btn-inv-copy" class="inv-copy-btn">📋 Copy</button>
-          </div>
-
-          <div class="inv-prog-wrap">
-            <div class="inv-prog-bar"><div id="pp-inv-prog-fill" class="inv-prog-fill" style="width:0%"></div></div>
-            <div id="pp-inv-prog-txt" class="inv-prog-txt">0 of 3 friends joined</div>
-          </div>
-
-          <div id="pp-ambassador-gift" class="inv-gift-banner locked">
-            <div class="inv-gift-inner">
-              <div class="inv-gift-badge">✨ SECRET BANNER GIFT</div>
-              <div class="inv-gift-title">ALPHA Ambassador · Aurora Prism</div>
-              <div id="pp-gift-status" class="inv-gift-sub">Invite 3 friends to unlock this animated hero banner</div>
-            </div>
-            <button type="button" id="btn-apply-gift-banner" class="inv-gift-btn" disabled>Locked 🔒</button>
-          </div>
-
-          <div class="inv-share-row">
-            <button type="button" id="btn-inv-wa" class="inv-share-btn inv-wa">WhatsApp Share</button>
-            <button type="button" id="btn-inv-tg" class="inv-share-btn inv-tg">Telegram Share</button>
-          </div>
         </div>
 
         <div class="pp-card">
@@ -3553,7 +3515,7 @@ window.ALPHA_STUDY_MATERIALS = [
     if (code === "auth/operation-not-allowed") return "Email/Password sign-in is disabled in Firebase Console.";
     return (err && err.message) ? err.message : "Something went wrong. Please try again.";
   }
-  async function syncHistoryFromFirestore(uid) {
+  window.syncHistoryFromFirestore = async function syncHistoryFromFirestore(uid) {
     if (!fbDb || !uid) return;
     try {
       const snap = await fbDb.collection("users").doc(uid).collection("attempts").get();
@@ -3787,17 +3749,6 @@ window.ALPHA_STUDY_MATERIALS = [
           return;
         }
         try {
-          const rawInvite = (document.getElementById("signup-invite-code")?.value || "").trim().toUpperCase();
-          if (rawInvite) {
-            if (btn) { btn.disabled = true; btn.textContent = "Checking code..."; }
-            const invRes = (typeof window.__alphaVerifyInviteCode === "function")
-              ? await window.__alphaVerifyInviteCode(rawInvite, "")
-              : { ok: false, reason: "Invite verification unavailable." };
-            if (!invRes.ok) {
-              showAuthErr(invRes.reason || "Invalid invite code.");
-              return;
-            }
-          }
           if (btn) { btn.disabled = true; btn.textContent = "Creating..."; }
           const cred = await auth.createUserWithEmailAndPassword(email, pw);
           if (name && cred.user && cred.user.updateProfile) {
@@ -3805,11 +3756,7 @@ window.ALPHA_STUDY_MATERIALS = [
           }
           if (fbDb && cred.user && cred.user.uid) {
             const payload = { name, email, createdAt: new Date().toISOString() };
-            if (rawInvite) payload.referredBy = rawInvite;
             fbDb.collection("users").doc(cred.user.uid).set(payload, { merge: true }).catch(() => {});
-          }
-          if (rawInvite && typeof window.__alphaProcessReferralSignup === "function") {
-            try { window.__alphaProcessReferralSignup(rawInvite, cred.user && cred.user.uid, email); } catch (e) {}
           }
           const db = users();
           db[email] = { name, email, uid: cred.user.uid };
@@ -7557,7 +7504,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const em = ((u && u.email) || "").trim().toLowerCase();
     return em === OWNER_EMAIL;
   }
-  function getOrCreateInviteCode() {
+  function getOrCreateInviteCode() { return ""; }
+  function _removedGetOrCreateInviteCode() {
     const u = currentUserObj();
     if (!u || !u.uid) return "SIGN-UP-FIRST";
     let code = localStorage.getItem(INV_CODE_KEY);
@@ -7602,7 +7550,8 @@ document.addEventListener("DOMContentLoaded", function() {
     return parseInt(localStorage.getItem(INV_COUNT_KEY) || "0", 10) || 0;
   }
 
-  function syncInviteCountFromFirestore() {
+  function syncInviteCountFromFirestore() { return; }
+  function _removedSyncInvite() {
     const db = window.fbDb;
     const u = currentUserObj();
     if (!db || !u || !u.uid) return;
@@ -7631,7 +7580,9 @@ document.addEventListener("DOMContentLoaded", function() {
     "alpha_srs_vault_v1",
     "alpha_saved_exam_v1",
     "alpha_profile_v1",
+    "alpha_profile_v2",
     "alpha_claimed_ranks_v1",
+    "alpha_claimed_ranks_v2",
     "alpha_my_invite_code",
     "alpha_my_invite_code_uid",
     "alpha_invite_code",
@@ -7663,12 +7614,19 @@ document.addEventListener("DOMContentLoaded", function() {
             Object.keys(restore).forEach(k => { localStorage.setItem(k, restore[k]); });
           }
         } catch (e) {}
-        // Reset in-memory state immediately
+        // Reset in-memory state immediately (ZERO leak from previous account)
         if (window.state) {
           try { window.state.history = JSON.parse(localStorage.getItem("alpha_history") || "[]"); } catch (e) { window.state.history = []; }
+          try { window.state.revision = JSON.parse(localStorage.getItem("alpha_revision") || "[]"); } catch (e) { window.state.revision = []; }
+          try { window.state.target = JSON.parse(localStorage.getItem("alpha_target") || "null"); } catch (e) { window.state.target = null; }
           try { window.state.bookmarks = JSON.parse(localStorage.getItem("alpha_bookmarks") || "[]"); } catch (e) { window.state.bookmarks = []; }
           try { window.state.streak = JSON.parse(localStorage.getItem("alpha_streak") || '{"count":0,"lastDate":""}'); } catch (e) { window.state.streak = { count: 0, lastDate: "" }; }
         }
+        try { if (typeof renderHistory === "function") renderHistory(); } catch (e) {}
+        try { if (typeof renderRevision === "function") renderRevision(); } catch (e) {}
+        try { if (typeof renderBookmarks === "function") renderBookmarks(); } catch (e) {}
+        try { if (typeof renderWeakTopicRadar === "function") renderWeakTopicRadar(); } catch (e) {}
+        try { if (typeof renderCountdownBanner === "function") renderCountdownBanner(); } catch (e) {}
       }
       if (nextKey) localStorage.setItem("alpha_active_acct", nextKey);
       // Reset stale profile/rank/invite UI cleanly and re-sync from Firestore
@@ -7686,8 +7644,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 banner: d.banner || "spark"
               };
               localStorage.setItem("alpha_profile_v1", JSON.stringify(prof));
+              localStorage.setItem("alpha_profile_v2", JSON.stringify(prof));
               if (Array.isArray(d.claimedRanks)) {
                 localStorage.setItem("alpha_claimed_ranks_v1", JSON.stringify(d.claimedRanks));
+                localStorage.setItem("alpha_claimed_ranks_v2", JSON.stringify(d.claimedRanks));
               }
               if (d.inviteCode) { localStorage.setItem(INV_CODE_KEY, d.inviteCode); localStorage.setItem(INV_CODE_KEY + "_uid", newUser.uid); }
               if (typeof d.inviteCount === "number") localStorage.setItem("alpha_invite_count", String(d.inviteCount));
@@ -7706,7 +7666,8 @@ document.addEventListener("DOMContentLoaded", function() {
     } catch (e) {}
   };
 
-  window.__alphaVerifyInviteCode = async function (rawCode, selfUid) {
+  window.__alphaVerifyInviteCode = async function () { return { ok: true, empty: true, code: "" }; };
+  window._removedVerifyInvite = async function (rawCode, selfUid) {
     const code = String(rawCode || "").trim().toUpperCase();
     if (!code) return { ok: true, empty: true, code: "" };
     if (!/^ALP-[A-Z0-9]{4,10}$/.test(code)) {
@@ -7731,7 +7692,8 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   };
 
-  window.__alphaProcessReferralSignup = function (code, newUid, newEmail) {
+  window.__alphaProcessReferralSignup = function () {};
+  window._removedProcessRef = function (code, newUid, newEmail) {
     if (!code) return;
     const myCode = localStorage.getItem(INV_CODE_KEY) || "";
     if (code === myCode) return;
@@ -7781,7 +7743,8 @@ document.addEventListener("DOMContentLoaded", function() {
     toast("✨ ALPHA Ambassador Banner Applied!");
   }
 
-  function renderInviteCard() {
+  function renderInviteCard() { return; /* Invite feature removed */ }
+  function _removedRenderInviteCard() {
     const code = getOrCreateInviteCode();
     const count = getInviteCount();
     const unlocked = count >= 3 || isOwner();
@@ -7839,21 +7802,6 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 
 
-<!-- === OPTIONAL INVITE CODE PROMPT FOR NEW GOOGLE SIGN-IN USERS === -->
-<div id="alpha-google-invite-modal" class="alpha-pause-overlay" role="dialog" aria-modal="true" aria-label="Invite Code" style="z-index:12950;">
-  <div class="alpha-pause-card" style="max-width:360px;">
-    <div class="alpha-pause-badge">🎁 Welcome to ALPHA</div>
-    <h3 class="alpha-pause-title">Have an Invite Code?</h3>
-    <p class="alpha-pause-sub">Optional — enter a friend’s code to give them credit, or skip straight in.</p>
-    <input type="text" id="google-invite-input" maxlength="16" placeholder="e.g. ALP-SUB8150"
-      style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(148,163,184,0.45);font-size:15px;font-weight:800;text-align:center;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;" />
-    <div class="alpha-pause-actions">
-      <button type="button" id="btn-google-inv-apply" class="alpha-pause-btn-resume">Apply &amp; Continue →</button>
-      <button type="button" id="btn-google-inv-skip" class="alpha-pause-btn-exit">Skip for Now</button>
-    </div>
-  </div>
-</div>
-
 <script id="alpha-google-signin-bridge">
 (function () {
   function byId(id) { return document.getElementById(id); }
@@ -7882,56 +7830,10 @@ document.addEventListener("DOMContentLoaded", function() {
       }
     } catch (e) {}
 
-    if (isNewUser) {
-      const modal = byId("alpha-google-invite-modal");
-      if (modal) {
-        modal.classList.add("open");
-        const applyBtn = byId("btn-google-inv-apply");
-        const skipBtn = byId("btn-google-inv-skip");
-        const goHome = () => {
-          modal.classList.remove("open");
-          if (typeof window.enterHome === "function") window.enterHome();
-        };
-        if (applyBtn) applyBtn.onclick = async () => {
-          const code = (byId("google-invite-input")?.value || "").trim().toUpperCase();
-          let errEl = byId("google-invite-err");
-          if (!errEl && modal) {
-            errEl = document.createElement("div");
-            errEl.id = "google-invite-err";
-            errEl.style.cssText = "color:#ef4444;font-size:12.5px;font-weight:700;margin:-6px 0 10px;text-align:center;";
-            const inp = byId("google-invite-input");
-            if (inp && inp.parentNode) inp.parentNode.insertBefore(errEl, inp.nextSibling);
-          }
-          if (errEl) errEl.textContent = "";
-          if (code) {
-            applyBtn.disabled = true;
-            applyBtn.textContent = "Checking code...";
-            const invRes = (typeof window.__alphaVerifyInviteCode === "function")
-              ? await window.__alphaVerifyInviteCode(code, userObj.uid)
-              : { ok: false, reason: "Invite verification unavailable." };
-            applyBtn.disabled = false;
-            applyBtn.textContent = "Apply & Continue →";
-            if (!invRes.ok) {
-              if (errEl) errEl.textContent = invRes.reason || "Invalid invite code.";
-              try { if (window.__alphaSfx) window.__alphaSfx.error(); } catch (e) {}
-              return;
-            }
-            if (typeof window.__alphaProcessReferralSignup === "function") {
-              window.__alphaProcessReferralSignup(code, userObj.uid, userObj.email);
-            }
-            try {
-              if (window.fbDb && userObj.uid) {
-                window.fbDb.collection("users").doc(userObj.uid).set({ referredBy: code }, { merge: true }).catch(() => {});
-              }
-            } catch (e) {}
-          }
-          goHome();
-        };
-        if (skipBtn) skipBtn.onclick = goHome;
-        return;
-      }
-    }
     if (typeof window.enterHome === "function") window.enterHome();
+    if (userObj && userObj.uid && typeof window.syncHistoryFromFirestore === "function") {
+      try { window.syncHistoryFromFirestore(userObj.uid); } catch (e) {}
+    }
   }
 
   window.__alphaOnGoogleSignInError = function (msg) {
