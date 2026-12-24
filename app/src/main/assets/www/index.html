@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="alpha-v104-fresh-wipe">
+(function () {
+  var WIPE_FLAG = "alpha_v104_fresh_wipe_done";
+  try {
+    if (localStorage.getItem(WIPE_FLAG) !== "1") {
+      var toRemove = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k) continue;
+        if (k === "alpha_dark_mode" || k === "alpha_accent_theme" || k === "alpha_sound_on" || k === "alpha_lang") continue;
+        toRemove.push(k);
+      }
+      for (var j = 0; j < toRemove.length; j++) localStorage.removeItem(toRemove[j]);
+      localStorage.setItem(WIPE_FLAG, "1");
+    }
+  } catch (e) {}
+})();
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ALPHA — Full UI Preview</title>
@@ -1969,8 +1988,6 @@ body.dark-mode .inv-code-val { color: #7dd3fc; }
 }
 
 /* Remove translateZ from SVG circle so WebView draws stroke-dashoffset smoothly! */
-#user-intro-overlay svg,
-#user-intro-overlay svg circle,
 #user-intro-ring-svg,
 #user-intro-ring-circle {
   will-change: auto !important;
@@ -2545,24 +2562,172 @@ body.dark-mode .inv-code-val { color: #7dd3fc; }
     font-weight: 700 !important;
   }
 </style>
+
+<style id="alpha-intro-caption-css">
+  #user-intro-overlay.playing {
+    animation: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  #user-intro-overlay.hidden {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+  .intro-live-cap {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    z-index: 10050;
+    pointer-events: none;
+    text-align: center;
+    font-family: "Outfit", system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.46;
+    font-weight: 600;
+    letter-spacing: 0.08px;
+    color: #0f172a;
+    text-shadow: none;
+  }
+  #intro-live-caption-top {
+    top: 22px;
+  }
+  #intro-live-caption-bottom {
+    top: 598px;
+    font-size: 15.2px;
+  }
+  .intro-live-cap .ic-word {
+    display: inline-block;
+    position: relative;
+    margin: 0 2px;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+  }
+  .intro-live-cap .ic-word.ic-shown {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .intro-live-cap .ic-brand {
+    color: #0284c7;
+    font-weight: 800;
+  }
+  .intro-live-cap .ic-word.ic-current::after {
+    content: "";
+    position: absolute;
+    right: -2.5px;
+    top: 3px;
+    width: 2.2px;
+    height: 14px;
+    background: #0284c7;
+    border-radius: 1.5px;
+    animation: icBlink 0.72s steps(1) infinite;
+  }
+  #intro-powered-by .pbs-word {
+    display: inline-block;
+    margin: 0 4px;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  #intro-powered-by .pbs-subha {
+    letter-spacing: 1.4px;
+    font-weight: 900;
+  }
+  #intro-sound-pill {
+    position: fixed;
+    bottom: max(16px, env(safe-area-inset-bottom, 14px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10060;
+    background: rgba(15, 23, 42, 0.85);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font: 600 11.5px/1 "Outfit", system-ui, sans-serif;
+    letter-spacing: 0.2px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    display: none;
+  }
+  @keyframes icBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  @keyframes pbsIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pbsPop {
+    0% { opacity: 0; transform: translateY(12px) scale(0.88); }
+    70% { opacity: 1; transform: translateY(-2px) scale(1.06); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+</style>
+
+<style id="alpha-crisp-build-css">
+  #user-intro-logo-wrap > div {
+    image-rendering: -webkit-optimize-contrast;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  @keyframes u_fly {
+    0% {
+      opacity: 0;
+      transform: translate3d(calc(var(--x) * 0.42), calc(var(--y) * 0.42), 0) scale(0.84);
+    }
+    10% {
+      opacity: 1;
+    }
+    82% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1.03);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+  @keyframes u_drop {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -110px, 0) scale(1.16);
+    }
+    12% {
+      opacity: 1;
+    }
+    78% {
+      opacity: 1;
+      transform: translate3d(0, 2px, 0) scale(0.99);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+</style>
 </head>
 <body>
 <canvas id="alpha-bg-particles" aria-hidden="true"></canvas>
 
 
   <!-- USER EXACT 5.88s INTRO ANIMATION + SYNCED SONG -->
-  <audio id="user-intro-audio" autoplay playsinline preload="auto" src="assets/intro_music_synced.mp3" preload="auto"></audio>
+  <audio id="user-intro-audio" preload="none" muted></audio>
+  <audio id="user-welcome-voice" playsinline preload="auto" src="assets/intro_welcome.mp3"></audio>
   <div id="user-intro-overlay" class="playing">
+    
     <div id="user-intro-stage">
+      <div id="intro-live-caption-top" class="intro-live-cap" aria-live="polite"></div>
       <div id="user-intro-blackout"></div>
       <div id="user-intro-logo-wrap" style="position:absolute;left:15px;top:130px;width:360px;height:360px;isolation:isolate;background:#fff">
         
-<div style="position:absolute;left:154.7px;top:33.4px;width:38.7px;height:49.2px;background:var(--user-alpha-sprites) -154.7px -33.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.30s cubic-bezier(0.16,1,0.3,1) both;--x:-21px;--y:-519px"></div><div style="position:absolute;left:195.1px;top:51.0px;width:39.7px;height:33.4px;background:var(--user-alpha-sprites) -195.1px -51.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.35s cubic-bezier(0.16,1,0.3,1) both;--x:125px;--y:-496px"></div><div style="position:absolute;left:225.0px;top:43.9px;width:20.0px;height:22.9px;background:var(--user-alpha-sprites) -225.0px -43.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.41s cubic-bezier(0.16,1,0.3,1) both;--x:170px;--y:-476px"></div><div style="position:absolute;left:195.1px;top:38.0px;width:17.6px;height:18.3px;background:var(--user-alpha-sprites) -195.1px -38.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.46s cubic-bezier(0.16,1,0.3,1) both;--x:74px;--y:-512px"></div><div style="position:absolute;left:247.9px;top:59.8px;width:34.1px;height:25.3px;background:var(--user-alpha-sprites) -247.9px -59.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.52s cubic-bezier(0.16,1,0.3,1) both;--x:260px;--y:-408px"></div><div style="position:absolute;left:116.0px;top:47.5px;width:47.5px;height:24.6px;background:var(--user-alpha-sprites) -116.0px -47.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.57s cubic-bezier(0.16,1,0.3,1) both;--x:-133px;--y:-493px"></div><div style="position:absolute;left:86.1px;top:58.0px;width:36.9px;height:35.2px;background:var(--user-alpha-sprites) -86.1px -58.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.62s cubic-bezier(0.16,1,0.3,1) both;--x:-246px;--y:-422px"></div><div style="position:absolute;left:59.8px;top:80.2px;width:32.3px;height:35.2px;background:var(--user-alpha-sprites) -59.8px -80.2px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.68s cubic-bezier(0.16,1,0.3,1) both;--x:-329px;--y:-322px"></div><div style="position:absolute;left:130.1px;top:80.9px;width:24.6px;height:22.9px;background:var(--user-alpha-sprites) -130.1px -80.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.73s cubic-bezier(0.16,1,0.3,1) both;--x:-166px;--y:-478px"></div><div style="position:absolute;left:234.8px;top:81.6px;width:37.6px;height:25.7px;background:var(--user-alpha-sprites) -234.8px -81.6px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.79s cubic-bezier(0.16,1,0.3,1) both;--x:274px;--y:-394px"></div><div style="position:absolute;left:276.0px;top:89.6px;width:27.1px;height:23.6px;background:var(--user-alpha-sprites) -276.0px -89.6px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.84s cubic-bezier(0.16,1,0.3,1) both;--x:341px;--y:-303px"></div><div style="position:absolute;left:297.1px;top:114.3px;width:18.3px;height:16.5px;background:var(--user-alpha-sprites) -297.1px -114.3px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.89s cubic-bezier(0.16,1,0.3,1) both;--x:382px;--y:-216px"></div><div style="position:absolute;left:311.1px;top:135.4px;width:22.9px;height:28.1px;background:var(--user-alpha-sprites) -311.1px -135.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 0.95s cubic-bezier(0.16,1,0.3,1) both;--x:411px;--y:-109px"></div><div style="position:absolute;left:305.2px;top:171.6px;width:28.1px;height:20.0px;background:var(--user-alpha-sprites) -305.2px -171.6px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.00s cubic-bezier(0.16,1,0.3,1) both;--x:420px;--y:6px"></div><div style="position:absolute;left:309.4px;top:195.1px;width:21.1px;height:29.9px;background:var(--user-alpha-sprites) -309.4px -195.1px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.06s cubic-bezier(0.16,1,0.3,1) both;--x:411px;--y:109px"></div><div style="position:absolute;left:281.2px;top:226.8px;width:36.2px;height:23.6px;background:var(--user-alpha-sprites) -281.2px -226.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.11s cubic-bezier(0.16,1,0.3,1) both;--x:377px;--y:229px"></div><div style="position:absolute;left:277.7px;top:252.4px;width:34.5px;height:27.1px;background:var(--user-alpha-sprites) -277.7px -252.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.16s cubic-bezier(0.16,1,0.3,1) both;--x:336px;--y:311px"></div><div style="position:absolute;left:254.9px;top:273.5px;width:31.6px;height:30.6px;background:var(--user-alpha-sprites) -254.9px -273.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.22s cubic-bezier(0.16,1,0.3,1) both;--x:269px;--y:399px"></div><div style="position:absolute;left:243.3px;top:268.9px;width:21.1px;height:21.1px;background:var(--user-alpha-sprites) -243.3px -268.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.27s cubic-bezier(0.16,1,0.3,1) both;--x:250px;--y:418px"></div><div style="position:absolute;left:217.3px;top:284.8px;width:28.8px;height:24.6px;background:var(--user-alpha-sprites) -217.3px -284.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.33s cubic-bezier(0.16,1,0.3,1) both;--x:170px;--y:476px"></div><div style="position:absolute;left:191.6px;top:288.3px;width:15.8px;height:19.3px;background:var(--user-alpha-sprites) -191.6px -288.3px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.38s cubic-bezier(0.16,1,0.3,1) both;--x:69px;--y:513px"></div><div style="position:absolute;left:167.0px;top:298.1px;width:24.6px;height:27.1px;background:var(--user-alpha-sprites) -167.0px -298.1px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.43s cubic-bezier(0.16,1,0.3,1) both;--x:-2px;--y:520px"></div><div style="position:absolute;left:195.1px;top:309.4px;width:14.1px;height:14.1px;background:var(--user-alpha-sprites) -195.1px -309.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.49s cubic-bezier(0.16,1,0.3,1) both;--x:67px;--y:513px"></div><div style="position:absolute;left:135.4px;top:284.1px;width:29.9px;height:37.6px;background:var(--user-alpha-sprites) -135.4px -284.1px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.54s cubic-bezier(0.16,1,0.3,1) both;--x:-99px;--y:505px"></div><div style="position:absolute;left:110.7px;top:298.8px;width:27.1px;height:16.9px;background:var(--user-alpha-sprites) -110.7px -298.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.60s cubic-bezier(0.16,1,0.3,1) both;--x:-168px;--y:476px"></div><div style="position:absolute;left:117.8px;top:281.2px;width:17.6px;height:15.8px;background:var(--user-alpha-sprites) -117.8px -281.2px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.65s cubic-bezier(0.16,1,0.3,1) both;--x:-185px;--y:467px"></div><div style="position:absolute;left:81.6px;top:263.0px;width:28.1px;height:37.6px;background:var(--user-alpha-sprites) -81.6px -263.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.70s cubic-bezier(0.16,1,0.3,1) both;--x:-268px;--y:400px"></div><div style="position:absolute;left:68.6px;top:254.9px;width:28.1px;height:31.6px;background:var(--user-alpha-sprites) -68.6px -254.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.76s cubic-bezier(0.16,1,0.3,1) both;--x:-307px;--y:354px"></div><div style="position:absolute;left:33.4px;top:223.2px;width:42.2px;height:47.5px;background:var(--user-alpha-sprites) -33.4px -223.2px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.81s cubic-bezier(0.16,1,0.3,1) both;--x:-371px;--y:245px"></div><div style="position:absolute;left:26.4px;top:193.4px;width:26.4px;height:21.1px;background:var(--user-alpha-sprites) -26.4px -193.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.87s cubic-bezier(0.16,1,0.3,1) both;--x:-414px;--y:87px"></div><div style="position:absolute;left:25.3px;top:167.0px;width:27.4px;height:26.4px;background:var(--user-alpha-sprites) -25.3px -167.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.92s cubic-bezier(0.16,1,0.3,1) both;--x:-420px;--y:1px"></div><div style="position:absolute;left:31.6px;top:117.8px;width:35.2px;height:36.9px;background:var(--user-alpha-sprites) -31.6px -117.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 1.97s cubic-bezier(0.16,1,0.3,1) both;--x:-398px;--y:-165px"></div><div style="position:absolute;left:147.7px;top:79.1px;width:65.0px;height:65.0px;background:var(--user-alpha-sprites) -147.7px -79.1px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.03s cubic-bezier(0.16,1,0.3,1) both;--x:1px;--y:-520px"></div><div style="position:absolute;left:203.9px;top:100.2px;width:49.2px;height:36.9px;background:var(--user-alpha-sprites) -203.9px -100.2px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.08s cubic-bezier(0.16,1,0.3,1) both;--x:261px;--y:-408px"></div><div style="position:absolute;left:154.7px;top:233.8px;width:51.0px;height:52.7px;background:var(--user-alpha-sprites) -154.7px -233.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.14s cubic-bezier(0.16,1,0.3,1) both;--x:1px;--y:520px"></div><div style="position:absolute;left:207.4px;top:251.4px;width:31.6px;height:26.4px;background:var(--user-alpha-sprites) -207.4px -251.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.19s cubic-bezier(0.16,1,0.3,1) both;--x:191px;--y:463px"></div><div style="position:absolute;left:248.9px;top:254.9px;width:25.3px;height:22.9px;background:var(--user-alpha-sprites) -248.9px -254.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.24s cubic-bezier(0.16,1,0.3,1) both;--x:288px;--y:378px"></div><div style="position:absolute;left:77.3px;top:214.5px;width:70.3px;height:24.6px;background:var(--user-alpha-sprites) -77.3px -214.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.30s cubic-bezier(0.16,1,0.3,1) both;--x:-345px;--y:296px"></div><div style="position:absolute;left:210.9px;top:214.5px;width:42.2px;height:28.1px;background:var(--user-alpha-sprites) -210.9px -214.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.35s cubic-bezier(0.16,1,0.3,1) both;--x:307px;--y:355px"></div><div style="position:absolute;left:246.1px;top:116.0px;width:63.3px;height:38.7px;background:var(--user-alpha-sprites) -246.1px -116.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.41s cubic-bezier(0.16,1,0.3,1) both;--x:382px;--y:-216px"></div><div style="position:absolute;left:84.4px;top:112.5px;width:63.3px;height:35.2px;background:var(--user-alpha-sprites) -84.4px -112.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.46s cubic-bezier(0.16,1,0.3,1) both;--x:-331px;--y:-320px"></div><div style="position:absolute;left:145.9px;top:147.7px;width:158.2px;height:66.8px;background:var(--user-alpha-sprites) -145.9px -147.7px/360px 360px;will-change:transform,opacity;animation:u_fly 0.86s 2.58s cubic-bezier(0.16,1,0.3,1) both;--x:460px;--y:0px"></div><div style="position:absolute;left:49.2px;top:140.6px;width:105.5px;height:82.6px;background:var(--user-alpha-sprites) -49.2px -140.6px/360px 360px;clip-path:polygon(0.0% 0.0%,100.0% 0.0%,96.7% 46.8%,90.0% 74.5%,100.0% 95.7%,3.3% 100.0%);will-change:transform,opacity;animation:u_drop 0.82s 3.12s cubic-bezier(0.16,1,0.3,1) both;--x:0px;--y:-520px"></div>
+<div style="position:absolute;left:154.7px;top:33.4px;width:38.7px;height:49.2px;background:var(--user-alpha-sprites) -154.7px -33.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.35s cubic-bezier(0.22,1,0.36,1) both;--x:-21px;--y:-519px"></div><div style="position:absolute;left:195.1px;top:51.0px;width:39.7px;height:33.4px;background:var(--user-alpha-sprites) -195.1px -51.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.42s cubic-bezier(0.22,1,0.36,1) both;--x:125px;--y:-496px"></div><div style="position:absolute;left:225.0px;top:43.9px;width:20.0px;height:22.9px;background:var(--user-alpha-sprites) -225.0px -43.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.48s cubic-bezier(0.22,1,0.36,1) both;--x:170px;--y:-476px"></div><div style="position:absolute;left:195.1px;top:38.0px;width:17.6px;height:18.3px;background:var(--user-alpha-sprites) -195.1px -38.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.55s cubic-bezier(0.22,1,0.36,1) both;--x:74px;--y:-512px"></div><div style="position:absolute;left:247.9px;top:59.8px;width:34.1px;height:25.3px;background:var(--user-alpha-sprites) -247.9px -59.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.61s cubic-bezier(0.22,1,0.36,1) both;--x:260px;--y:-408px"></div><div style="position:absolute;left:116.0px;top:47.5px;width:47.5px;height:24.6px;background:var(--user-alpha-sprites) -116.0px -47.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.68s cubic-bezier(0.22,1,0.36,1) both;--x:-133px;--y:-493px"></div><div style="position:absolute;left:86.1px;top:58.0px;width:36.9px;height:35.2px;background:var(--user-alpha-sprites) -86.1px -58.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.75s cubic-bezier(0.22,1,0.36,1) both;--x:-246px;--y:-422px"></div><div style="position:absolute;left:59.8px;top:80.2px;width:32.3px;height:35.2px;background:var(--user-alpha-sprites) -59.8px -80.2px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.81s cubic-bezier(0.22,1,0.36,1) both;--x:-329px;--y:-322px"></div><div style="position:absolute;left:130.1px;top:80.9px;width:24.6px;height:22.9px;background:var(--user-alpha-sprites) -130.1px -80.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.88s cubic-bezier(0.22,1,0.36,1) both;--x:-166px;--y:-478px"></div><div style="position:absolute;left:234.8px;top:81.6px;width:37.6px;height:25.7px;background:var(--user-alpha-sprites) -234.8px -81.6px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 2.94s cubic-bezier(0.22,1,0.36,1) both;--x:274px;--y:-394px"></div><div style="position:absolute;left:276.0px;top:89.6px;width:27.1px;height:23.6px;background:var(--user-alpha-sprites) -276.0px -89.6px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.01s cubic-bezier(0.22,1,0.36,1) both;--x:341px;--y:-303px"></div><div style="position:absolute;left:297.1px;top:114.3px;width:18.3px;height:16.5px;background:var(--user-alpha-sprites) -297.1px -114.3px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.08s cubic-bezier(0.22,1,0.36,1) both;--x:382px;--y:-216px"></div><div style="position:absolute;left:311.1px;top:135.4px;width:22.9px;height:28.1px;background:var(--user-alpha-sprites) -311.1px -135.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.14s cubic-bezier(0.22,1,0.36,1) both;--x:411px;--y:-109px"></div><div style="position:absolute;left:305.2px;top:171.6px;width:28.1px;height:20.0px;background:var(--user-alpha-sprites) -305.2px -171.6px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.21s cubic-bezier(0.22,1,0.36,1) both;--x:420px;--y:6px"></div><div style="position:absolute;left:309.4px;top:195.1px;width:21.1px;height:29.9px;background:var(--user-alpha-sprites) -309.4px -195.1px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.27s cubic-bezier(0.22,1,0.36,1) both;--x:411px;--y:109px"></div><div style="position:absolute;left:281.2px;top:226.8px;width:36.2px;height:23.6px;background:var(--user-alpha-sprites) -281.2px -226.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.34s cubic-bezier(0.22,1,0.36,1) both;--x:377px;--y:229px"></div><div style="position:absolute;left:277.7px;top:252.4px;width:34.5px;height:27.1px;background:var(--user-alpha-sprites) -277.7px -252.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.41s cubic-bezier(0.22,1,0.36,1) both;--x:336px;--y:311px"></div><div style="position:absolute;left:254.9px;top:273.5px;width:31.6px;height:30.6px;background:var(--user-alpha-sprites) -254.9px -273.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.47s cubic-bezier(0.22,1,0.36,1) both;--x:269px;--y:399px"></div><div style="position:absolute;left:243.3px;top:268.9px;width:21.1px;height:21.1px;background:var(--user-alpha-sprites) -243.3px -268.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.54s cubic-bezier(0.22,1,0.36,1) both;--x:250px;--y:418px"></div><div style="position:absolute;left:217.3px;top:284.8px;width:28.8px;height:24.6px;background:var(--user-alpha-sprites) -217.3px -284.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.60s cubic-bezier(0.22,1,0.36,1) both;--x:170px;--y:476px"></div><div style="position:absolute;left:191.6px;top:288.3px;width:15.8px;height:19.3px;background:var(--user-alpha-sprites) -191.6px -288.3px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.67s cubic-bezier(0.22,1,0.36,1) both;--x:69px;--y:513px"></div><div style="position:absolute;left:167.0px;top:298.1px;width:24.6px;height:27.1px;background:var(--user-alpha-sprites) -167.0px -298.1px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.74s cubic-bezier(0.22,1,0.36,1) both;--x:-2px;--y:520px"></div><div style="position:absolute;left:195.1px;top:309.4px;width:14.1px;height:14.1px;background:var(--user-alpha-sprites) -195.1px -309.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.80s cubic-bezier(0.22,1,0.36,1) both;--x:67px;--y:513px"></div><div style="position:absolute;left:135.4px;top:284.1px;width:29.9px;height:37.6px;background:var(--user-alpha-sprites) -135.4px -284.1px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.87s cubic-bezier(0.22,1,0.36,1) both;--x:-99px;--y:505px"></div><div style="position:absolute;left:110.7px;top:298.8px;width:27.1px;height:16.9px;background:var(--user-alpha-sprites) -110.7px -298.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 3.93s cubic-bezier(0.22,1,0.36,1) both;--x:-168px;--y:476px"></div><div style="position:absolute;left:117.8px;top:281.2px;width:17.6px;height:15.8px;background:var(--user-alpha-sprites) -117.8px -281.2px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.00s cubic-bezier(0.22,1,0.36,1) both;--x:-185px;--y:467px"></div><div style="position:absolute;left:81.6px;top:263.0px;width:28.1px;height:37.6px;background:var(--user-alpha-sprites) -81.6px -263.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.07s cubic-bezier(0.22,1,0.36,1) both;--x:-268px;--y:400px"></div><div style="position:absolute;left:68.6px;top:254.9px;width:28.1px;height:31.6px;background:var(--user-alpha-sprites) -68.6px -254.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.13s cubic-bezier(0.22,1,0.36,1) both;--x:-307px;--y:354px"></div><div style="position:absolute;left:33.4px;top:223.2px;width:42.2px;height:47.5px;background:var(--user-alpha-sprites) -33.4px -223.2px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.20s cubic-bezier(0.22,1,0.36,1) both;--x:-371px;--y:245px"></div><div style="position:absolute;left:26.4px;top:193.4px;width:26.4px;height:21.1px;background:var(--user-alpha-sprites) -26.4px -193.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.26s cubic-bezier(0.22,1,0.36,1) both;--x:-414px;--y:87px"></div><div style="position:absolute;left:25.3px;top:167.0px;width:27.4px;height:26.4px;background:var(--user-alpha-sprites) -25.3px -167.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.33s cubic-bezier(0.22,1,0.36,1) both;--x:-420px;--y:1px"></div><div style="position:absolute;left:31.6px;top:117.8px;width:35.2px;height:36.9px;background:var(--user-alpha-sprites) -31.6px -117.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.40s cubic-bezier(0.22,1,0.36,1) both;--x:-398px;--y:-165px"></div><div style="position:absolute;left:147.7px;top:79.1px;width:65.0px;height:65.0px;background:var(--user-alpha-sprites) -147.7px -79.1px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.46s cubic-bezier(0.22,1,0.36,1) both;--x:1px;--y:-520px"></div><div style="position:absolute;left:203.9px;top:100.2px;width:49.2px;height:36.9px;background:var(--user-alpha-sprites) -203.9px -100.2px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.53s cubic-bezier(0.22,1,0.36,1) both;--x:261px;--y:-408px"></div><div style="position:absolute;left:154.7px;top:233.8px;width:51.0px;height:52.7px;background:var(--user-alpha-sprites) -154.7px -233.8px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.59s cubic-bezier(0.22,1,0.36,1) both;--x:1px;--y:520px"></div><div style="position:absolute;left:207.4px;top:251.4px;width:31.6px;height:26.4px;background:var(--user-alpha-sprites) -207.4px -251.4px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.66s cubic-bezier(0.22,1,0.36,1) both;--x:191px;--y:463px"></div><div style="position:absolute;left:248.9px;top:254.9px;width:25.3px;height:22.9px;background:var(--user-alpha-sprites) -248.9px -254.9px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.73s cubic-bezier(0.22,1,0.36,1) both;--x:288px;--y:378px"></div><div style="position:absolute;left:77.3px;top:214.5px;width:70.3px;height:24.6px;background:var(--user-alpha-sprites) -77.3px -214.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.79s cubic-bezier(0.22,1,0.36,1) both;--x:-345px;--y:296px"></div><div style="position:absolute;left:210.9px;top:214.5px;width:42.2px;height:28.1px;background:var(--user-alpha-sprites) -210.9px -214.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.86s cubic-bezier(0.22,1,0.36,1) both;--x:307px;--y:355px"></div><div style="position:absolute;left:246.1px;top:116.0px;width:63.3px;height:38.7px;background:var(--user-alpha-sprites) -246.1px -116.0px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.92s cubic-bezier(0.22,1,0.36,1) both;--x:382px;--y:-216px"></div><div style="position:absolute;left:84.4px;top:112.5px;width:63.3px;height:35.2px;background:var(--user-alpha-sprites) -84.4px -112.5px/360px 360px;will-change:transform,opacity;animation:u_fly 0.52s 4.99s cubic-bezier(0.22,1,0.36,1) both;--x:-331px;--y:-320px"></div><div style="position:absolute;left:145.9px;top:147.7px;width:158.2px;height:66.8px;background:var(--user-alpha-sprites) -145.9px -147.7px/360px 360px;will-change:transform,opacity;animation:u_fly 0.70s 5.65s cubic-bezier(0.22,1,0.36,1) both;--x:460px;--y:0px"></div><div style="position:absolute;left:49.2px;top:140.6px;width:105.5px;height:82.6px;background:var(--user-alpha-sprites) -49.2px -140.6px/360px 360px;clip-path:polygon(0.0% 0.0%,100.0% 0.0%,96.7% 46.8%,90.0% 74.5%,100.0% 95.7%,3.3% 100.0%);will-change:transform,opacity;animation:u_drop 0.70s 5.65s cubic-bezier(0.22,1,0.36,1) both;--x:0px;--y:-520px"></div>
 
-        <img src="assets/alpha_logo.png" alt="ALPHA logo" style="position:absolute;left:0;top:0;width:360px;height:360px;animation:u_show 0.62s 3.78s ease-out both">
+        <img src="assets/alpha_logo.png" alt="ALPHA logo" style="position:absolute;left:0;top:0;width:360px;height:360px;animation:u_show 0.62s 5.98s ease-out both">
       </div>
       <svg id="user-intro-ring-svg" width="380" height="380" viewBox="0 0 380 380" aria-hidden="true" style="position:absolute;left:5px;top:120px;z-index:28;transform:rotate(-90deg)"><circle id="user-intro-ring-circle" cx="190" cy="190" r="185" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-dasharray="1163" stroke-dashoffset="1163"></circle></svg>
-      <div style="position:absolute;left:0;top:535px;width:390px;z-index:30;text-align:center;font:800 22px Outfit,sans-serif;letter-spacing:0.6px;color:#BE185D;animation:u_show 0.35s 4.35s ease-out both">powered by SUBHA</div>
+      <div id="intro-powered-by" style="position:absolute;left:0;top:535px;width:390px;z-index:30;text-align:center;font:800 22px Outfit,sans-serif;letter-spacing:0.6px;color:#BE185D"><span class="pbs-word" style="animation:pbsIn 0.45s 6.50s cubic-bezier(0.22,1,0.36,1) both">powered</span><span class="pbs-word" style="animation:pbsIn 0.45s 7.00s cubic-bezier(0.22,1,0.36,1) both">by</span><span class="pbs-word pbs-subha" style="animation:pbsPop 0.55s 7.50s cubic-bezier(0.22,1,0.36,1) both">SUBHA</span></div>
+      <div id="intro-live-caption-bottom" class="intro-live-cap" aria-live="polite"></div>
     </div>
   </div>
 
@@ -3551,7 +3716,7 @@ window.ALPHA_STUDY_MATERIALS = [
     };
     if ($("intro-skip-btn")) $("intro-skip-btn").onclick = finish;
     window.__alphaAfterIntro = finish;
-    setTimeout(finish, 6000);
+    // Intro lifecycle is controlled by intro_welcome.mp3 completion & 16.5s safety timer.
   }
 
   // ---- Auth (Local + Firebase Ready Stub) ----
@@ -3622,12 +3787,22 @@ window.ALPHA_STUDY_MATERIALS = [
           return;
         }
         try {
+          const rawInvite = (document.getElementById("signup-invite-code")?.value || "").trim().toUpperCase();
+          if (rawInvite) {
+            if (btn) { btn.disabled = true; btn.textContent = "Checking code..."; }
+            const invRes = (typeof window.__alphaVerifyInviteCode === "function")
+              ? await window.__alphaVerifyInviteCode(rawInvite, "")
+              : { ok: false, reason: "Invite verification unavailable." };
+            if (!invRes.ok) {
+              showAuthErr(invRes.reason || "Invalid invite code.");
+              return;
+            }
+          }
           if (btn) { btn.disabled = true; btn.textContent = "Creating..."; }
           const cred = await auth.createUserWithEmailAndPassword(email, pw);
           if (name && cred.user && cred.user.updateProfile) {
             await cred.user.updateProfile({ displayName: name }).catch(() => {});
           }
-          const rawInvite = (document.getElementById("signup-invite-code")?.value || "").trim().toUpperCase();
           if (fbDb && cred.user && cred.user.uid) {
             const payload = { name, email, createdAt: new Date().toISOString() };
             if (rawInvite) payload.referredBy = rawInvite;
@@ -3641,6 +3816,7 @@ window.ALPHA_STUDY_MATERIALS = [
           saveUsers(db);
           state.user = { uid: cred.user.uid, name: name || email.split("@")[0], email, mode: "firebase" };
           LS.set("alpha_user", state.user);
+          if (typeof window.__alphaPrepareAccountSession === "function") window.__alphaPrepareAccountSession(state.user);
           enterHome();
         } catch (err) {
           showAuthErr(friendlyFirebaseError(err));
@@ -3696,6 +3872,7 @@ window.ALPHA_STUDY_MATERIALS = [
           const displayName = (cred.user && cred.user.displayName) || email.split("@")[0];
           state.user = { uid: cred.user.uid, name: displayName, email, mode: "firebase" };
           LS.set("alpha_user", state.user);
+          if (typeof window.__alphaPrepareAccountSession === "function") window.__alphaPrepareAccountSession(state.user);
           enterHome();
           syncHistoryFromFirestore(cred.user.uid);
         } catch (err) {
@@ -3749,15 +3926,17 @@ window.ALPHA_STUDY_MATERIALS = [
     $("btn-guest-mode").onclick = () => {
       state.user = { name: "Student", email: "offline@alpha.local", mode: "guest" };
       LS.set("alpha_user", state.user);
+      if (typeof window.__alphaPrepareAccountSession === "function") window.__alphaPrepareAccountSession(state.user);
       enterHome();
     };
 
     const doLogout = () => {
-      if (fbAuth && state.user?.mode === "firebase") {
+      if (fbAuth && (state.user?.mode === "firebase" || state.user?.mode === "google" || fbAuth.currentUser)) {
         fbAuth.signOut().catch(() => {});
       }
       state.user = null;
       LS.set("alpha_user", null);
+      try { localStorage.removeItem("alpha_saved_exam_v1"); } catch (e) {}
       showScreen("screen-auth");
     };
     $("btn-logout").onclick = doLogout;
@@ -4810,6 +4989,7 @@ document.addEventListener("DOMContentLoaded", function() {
     clearTimeout(_uIntroT);
     const a = document.getElementById('user-intro-audio');
     if (a) { a.pause(); a.currentTime = 0; }
+    if (typeof window.__alphaStopIntroWelcome === 'function') window.__alphaStopIntroWelcome();
     hideUserIntro();
   };
   window.replayUserIntro = function() {
@@ -4822,9 +5002,10 @@ document.addEventListener("DOMContentLoaded", function() {
     ov.classList.add('playing');
     if (ct) ct.style.display = 'flex';
     scaleUserIntro();
-    if (a) { a.currentTime = 0; a.volume = 1; a.play().catch(function(){}); }
+    if (a) { a.currentTime = 0; a.volume = 0.32; a.play().catch(function(){}); }
+    if (typeof window.__alphaStartIntroWelcome === 'function') window.__alphaStartIntroWelcome(true);
     clearTimeout(_uIntroT);
-    _uIntroT = setTimeout(hideUserIntro, 6950);
+    _uIntroT = setTimeout(hideUserIntro, 19100);
   };
   window.addEventListener('resize', scaleUserIntro);
   let _uIntroPlayed = false;
@@ -4834,6 +5015,7 @@ document.addEventListener("DOMContentLoaded", function() {
     _uIntroDone = true;
     const au = document.getElementById('user-intro-audio');
     if (au) { try { au.pause(); au.currentTime = 0; } catch (e) {} }
+    if (typeof window.__alphaStopIntroWelcome === 'function') window.__alphaStopIntroWelcome();
     _origHide();
   };
   function tryPlayUserIntroOnce() {
@@ -4843,7 +5025,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (!a || (ov && ov.classList.contains('hidden'))) return;
     try {
       a.currentTime = 0;
-      a.volume = 1;
+      a.volume = 0.32;
       const pr = a.play();
       if (pr && typeof pr.then === 'function') {
         pr.then(function() { _uIntroPlayed = true; }).catch(function() {
@@ -4867,7 +5049,7 @@ document.addEventListener("DOMContentLoaded", function() {
   // Fire immediately (do not wait for DOMContentLoaded after heavy data files!)
   scaleUserIntro();
   tryPlayUserIntroOnce();
-  _uIntroT = setTimeout(hideUserIntro, 6950);
+  _uIntroT = setTimeout(hideUserIntro, 19100);
 })();
 </script>
 
@@ -4882,8 +5064,8 @@ document.addEventListener("DOMContentLoaded", function() {
     c.style.strokeDasharray = C;
     c.style.strokeDashoffset = C;
     // Start RIGHT WITH logo (0.20s), silky 4.05s sweep ending at 4.25s (BEFORE powered by SUBHA at 4.35s!)
-    var delay = 200;
-    var dur = 4050;
+    var delay = 2400;
+    var dur = 3950;
     setTimeout(function() {
       var start = performance.now();
       function tick(now) {
@@ -5438,7 +5620,77 @@ document.addEventListener("DOMContentLoaded", function() {
       hi: { q: "प्रश्न। ", o: ["विकल्प ए: ", "विकल्प बी: ", "विकल्प सी: ", "विकल्प डी: "] }
     };
     const p = prefixes[shownLang] || prefixes.en;
-    const text = p.q + stem + ". " + opts.map((o, i) => (p.o[i] || "") + o).join(". ");
+    function speakifySymbols(raw, lang) {
+      let s = String(raw == null ? "" : raw);
+      const dict = {
+        en: {
+          hash: " hash ", slash: " slash ", bslash: " backslash ", at: " at ",
+          amp: " and ", pct: " percent ", plus: " plus ", minus: " minus ",
+          mul: " multiply ", div: " divided by ", eq: " equals ",
+          neq: " not equal to ", lte: " less than or equal to ", gte: " greater than or equal to ",
+          lt: " less than ", gt: " greater than ", sqrt: " square root of ",
+          pow: " power ", pi: " pi ", deg: " degree ", inr: " rupees ",
+          usd: " dollar ", inf: " infinity ", und: " underscore ",
+          bar: " bar ", tilde: " tilde ", ratio: " is to ",
+          alpha: " alpha ", beta: " beta ", theta: " theta ", delta: " delta ",
+          plusminus: " plus or minus ", approx: " approximately ",
+          tri: " triangle ", angle: " angle ", perp: " perpendicular to ", para: " parallel to ",
+          excl: " exclamation ", qmark: " question mark "
+        },
+        bn: {
+          hash: " হ্যাশ ", slash: " স্ল্যাশ ", bslash: " ব্যাকস্ল্যাশ ", at: " অ্যাট ",
+          amp: " এবং ", pct: " শতাংশ ", plus: " যোগ ", minus: " বিয়োগ ",
+          mul: " গুণ ", div: " ভাগ ", eq: " সমান ",
+          neq: " অসমান ", lte: " ছোট বা সমান ", gte: " বড় বা সমান ",
+          lt: " ছোট ", gt: " বড় ", sqrt: " বর্গমূল ",
+          pow: " ঘাত ", pi: " পাই ", deg: " ডিগ্রি ", inr: " টাকা ",
+          usd: " ডলার ", inf: " অসীম ", und: " আন্ডারস্কোর ",
+          bar: " বার ", tilde: " টিল্ডা ", ratio: " অনুপাত ",
+          alpha: " আলফা ", beta: " বিটা ", theta: " থিটা ", delta: " ডেল্টা ",
+          plusminus: " যোগ বা বিয়োগ ", approx: " প্রায় ",
+          tri: " ত্রিভুজ ", angle: " কোণ ", perp: " লম্ব ", para: " সমান্তরাল ",
+          excl: " বিস্ময়চিহ্ন ", qmark: " প্রশ্নচিহ্ন "
+        },
+        hi: {
+          hash: " हैश ", slash: " स्लैश ", bslash: " बैकस्लैश ", at: " एट ",
+          amp: " और ", pct: " प्रतिशत ", plus: " प्लस ", minus: " माइनस ",
+          mul: " गुणा ", div: " भाग ", eq: " बराबर ",
+          neq: " बराबर नहीं ", lte: " छोटा या बराबर ", gte: " बड़ा या बराबर ",
+          lt: " छोटा ", gt: " बड़ा ", sqrt: " वर्गमूल ",
+          pow: " घात ", pi: " पाई ", deg: " डिग्री ", inr: " रुपये ",
+          usd: " डॉलर ", inf: " अनंत ", und: " अंडरस्कोर ",
+          bar: " बार ", tilde: " टिल्डा ", ratio: " अनुपात ",
+          alpha: " अल्फा ", beta: " बीटा ", theta: " थीटा ", delta: " डेल्टा ",
+          plusminus: " प्लस या माइनस ", approx: " लगभग ",
+          tri: " त्रिभुज ", angle: " कोण ", perp: " लंब ", para: " समांतर ",
+          excl: " विस्मयादिबोधक ", qmark: " प्रश्नवाचक "
+        }
+      };
+      const d = dict[lang] || dict.en;
+      // Preserve ratio A:B or 3:4
+      s = s.replace(/([A-Za-z0-9])\s*:\s*([A-Za-z0-9])/g, "$1" + d.ratio + "$2");
+      // Replace operators & symbols so TTS never skips them!
+      const pairs = [
+        ["±", d.plusminus], ["≈", d.approx], ["≠", d.neq], ["≤", d.lte], ["≥", d.gte],
+        ["×", d.mul], ["÷", d.div], ["−", d.minus], ["–", d.minus],
+        ["√", d.sqrt], ["π", d.pi], ["°", d.deg], ["₹", d.inr], ["$", d.usd],
+        ["∞", d.inf], ["α", d.alpha], ["β", d.beta], ["θ", d.theta], ["Δ", d.delta],
+        ["△", d.tri], ["∠", d.angle], ["⊥", d.perp], ["∥", d.para],
+        ["#", d.hash], ["@", d.at], ["&", d.amp], ["%", d.pct],
+        ["+", d.plus], ["*", d.mul], ["=", d.eq], ["<", d.lt], [">", d.gt],
+        ["^", d.pow], ["/", d.slash], ["\\", d.bslash], ["_", d.und],
+        ["|", d.bar], ["~", d.tilde], ["!", d.excl], ["?", d.qmark]
+      ];
+      for (let i = 0; i < pairs.length; i++) {
+        s = s.split(pairs[i][0]).join(pairs[i][1]);
+      }
+      // Replace spaced hyphen used as minus (e.g. "5 - 3" or "P - Q")
+      s = s.replace(/(\s)-(\s)/g, d.minus);
+      return s.replace(/\s{2,}/g, " ").trim();
+    }
+    const spokenStem = speakifySymbols(stem, shownLang);
+    const spokenOpts = opts.map((o, i) => (p.o[i] || "") + speakifySymbols(o, shownLang));
+    const text = p.q + spokenStem + ". " + spokenOpts.join(". ");
     return { text: text.trim(), lang: shownLang };
   }
 
@@ -5870,7 +6122,8 @@ document.addEventListener("DOMContentLoaded", function() {
   </div>
   ${rowsHtml}
   <div style="text-align:center;font-size:0.74rem;color:#64748b;margin-top:16px;">Generated by ALPHA Mock Test App · powered by SUBHA</div>
-</div></body></html>`;
+</div>
+</body></html>`;
 
     function triggerSaveFile() {
       if (window.AlphaAndroid && typeof window.AlphaAndroid.saveHtmlFile === "function") {
@@ -6174,17 +6427,13 @@ document.addEventListener("DOMContentLoaded", function() {
     try {
       let em = "";
       if (window.state && window.state.user && window.state.user.email) em = window.state.user.email;
-      if (!em && window.fbAuth && window.fbAuth.currentUser && window.fbAuth.currentUser.email) em = window.fbAuth.currentUser.email;
-      if (!em) {
+      else if (window.fbAuth && window.fbAuth.currentUser && window.fbAuth.currentUser.email) em = window.fbAuth.currentUser.email;
+      else {
         const raw = localStorage.getItem("alpha_user");
         if (raw) {
           const u = JSON.parse(raw);
           if (u && u.email) em = u.email;
         }
-      }
-      if (!em) {
-        const el = document.getElementById("logout-user-email");
-        if (el && el.textContent) em = el.textContent;
       }
       return String(em).trim().toLowerCase() === OWNER_EMAIL;
     } catch { return false; }
@@ -6254,14 +6503,21 @@ document.addEventListener("DOMContentLoaded", function() {
     const owner = isOwnerAccount();
     const p = loadProf();
     const allIds = RANKS.map(r => r.id);
-    const claimed = owner ? allIds : loadClaimed();
-    if (owner) saveClaimed(allIds);
     const st = computeStats();
+    const eligibleIds = RANKS.filter(r => r.id === "spark" || owner || st.exp >= r.minExp).map(r => r.id);
+    const rawClaimed = owner ? allIds : loadClaimed().filter(id => eligibleIds.includes(id));
+    if (!rawClaimed.includes("spark")) rawClaimed.unshift("spark");
+    const claimed = rawClaimed;
     const rankExp = owner ? Math.max(st.exp, 1800) : st.exp;
     const { cur, next, idx, pct } = getRankInfo(rankExp);
     const avObj = AVATARS.find(a => a.id === p.avatar) || AVATARS[0];
-    const activeBannerId = claimed.includes(p.banner) ? p.banner : "spark";
-    const bannerObj = RANKS.find(r => r.id === activeBannerId) || RANKS[0];
+    const ambUnlocked = owner || (parseInt(localStorage.getItem("alpha_invite_count") || "0", 10) || 0) >= 3;
+    const activeBannerId = (p.banner === "ambassador" && ambUnlocked)
+      ? "ambassador"
+      : (claimed.includes(p.banner) && eligibleIds.includes(p.banner) ? p.banner : "spark");
+    const bannerObj = activeBannerId === "ambassador"
+      ? { id: "ambassador", legend: true, grad: "linear-gradient(120deg, #0ea5e9, #6366f1, #ec4899, #f59e0b)" }
+      : (RANKS.find(r => r.id === activeBannerId) || RANKS[0]);
     const displayName = p.name.trim() || (window.state && window.state.user && window.state.user.name) || "Student";
 
     // Sync welcome name on Home screen too
@@ -6354,6 +6610,8 @@ document.addEventListener("DOMContentLoaded", function() {
       rankGrid.querySelectorAll(".pp-claim-btn").forEach(btn => {
         btn.onclick = () => {
           const rid = btn.getAttribute("data-claim-rank");
+          const rObj = RANKS.find(r => r.id === rid);
+          if (!rObj || (!isOwnerAccount() && rObj.id !== "spark" && computeStats().exp < rObj.minExp)) return;
           const c = loadClaimed();
           if (!c.includes(rid)) c.push(rid);
           saveClaimed(c);
@@ -6389,14 +6647,17 @@ document.addEventListener("DOMContentLoaded", function() {
     const bnGrid = document.getElementById("pp-banner-grid");
     if (bnGrid) {
       bnGrid.innerHTML = RANKS.map(r => {
-        const isUnl = claimed.includes(r.id);
+        const isUnl = owner || (claimed.includes(r.id) && (r.id === "spark" || st.exp >= r.minExp));
         const isAct = activeBannerId === r.id;
-        return `<button type="button" class="pp-banner-btn ${isAct ? "active" : ""} ${!isUnl ? "locked" : ""}" data-bn-id="${r.id}" style="background:${r.grad};" ${!isUnl ? "disabled" : ""}>${r.bannerName}${!isUnl ? " (Locked)" : (isAct ? " ✓" : "")}</button>`;
+        return `<button type="button" class="pp-banner-btn ${isAct ? "active" : ""} ${!isUnl ? "locked" : ""}" data-bn-id="${r.id}" style="background:${r.grad};${!isUnl ? "opacity:0.42;cursor:not-allowed;" : ""}" ${!isUnl ? "disabled" : ""}>${r.bannerName}${!isUnl ? " 🔒" : (isAct ? " ✓" : "")}</button>`;
       }).join("");
       bnGrid.querySelectorAll(".pp-banner-btn:not(:disabled)").forEach(btn => {
         btn.onclick = () => {
+          const bid = btn.getAttribute("data-bn-id");
+          const rObj = RANKS.find(r => r.id === bid);
+          if (!rObj || (!isOwnerAccount() && bid !== "spark" && computeStats().exp < rObj.minExp)) return;
           const pr = loadProf();
-          pr.banner = btn.getAttribute("data-bn-id");
+          pr.banner = bid;
           saveProf(pr);
           renderProfilePage();
         };
@@ -7170,11 +7431,11 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   window.__alphaSfx = {
-    tap() { tone(520, 0.05, 0.04, "sine", 0); buzz(12); },
-    tick() { tone(880, 0.06, 0.05, "triangle", 0); buzz(18); },
-    submit() { tone(523.25, 0.14, 0.08, "sine", 0); tone(659.25, 0.22, 0.09, "sine", 0.12); buzz([20, 40, 35]); },
-    unlock() { tone(523.25, 0.12, 0.08, "sine", 0); tone(659.25, 0.12, 0.08, "sine", 0.1); tone(783.99, 0.26, 0.09, "sine", 0.2); buzz([25, 35, 25, 35, 50]); },
-    error() { tone(190, 0.14, 0.06, "sawtooth", 0); buzz([40, 30, 40]); }
+    tap() { /* silent: no sound on UI clicks or answer option select */ },
+    tick() { /* silent */ },
+    submit() { tone(261.63, 0.18, 0.09, "sine", 0); tone(392.00, 0.26, 0.09, "sine", 0.11); buzz([20, 40, 35]); },
+    unlock() { /* silent */ },
+    error() { /* silent */ buzz([40, 30, 40]); }
   };
 
   setSoundOn(soundOn());
@@ -7187,12 +7448,7 @@ document.addEventListener("DOMContentLoaded", function() {
       toast(next ? "Sound & Vibration ON" : "Sound & Vibration Muted");
     };
   }
-  document.addEventListener("click", (e) => {
-    if (!e.target) return;
-    if (e.target.closest(".opt-btn, .option-btn")) {
-      window.__alphaSfx.tap();
-    }
-  });
+  /* Option click & UI page click sounds intentionally disabled per user preference */
 
   // ===== #3 CUSTOM QUIZ BUILDER =====
   function wireChipGroup(rowId) {
@@ -7302,10 +7558,24 @@ document.addEventListener("DOMContentLoaded", function() {
     return em === OWNER_EMAIL;
   }
   function getOrCreateInviteCode() {
-    let code = localStorage.getItem(INV_CODE_KEY);
-    if (code && /^ALP-[A-Z0-9]{4,10}$/.test(code)) return code;
     const u = currentUserObj();
-    const seed = ((u && (u.name || u.email)) || "ALPHA").replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3).padEnd(3, "X");
+    if (!u || !u.uid) return "SIGN-UP-FIRST";
+    let code = localStorage.getItem(INV_CODE_KEY);
+    if (code && /^ALP-[A-Z0-9]{4,10}$/.test(code)) {
+      // Ensure code stays registered in Firestore even after database resets
+      try {
+        if (window.fbDb) {
+          window.fbDb.collection("inviteCodes").doc(code).set({
+            ownerUid: u.uid,
+            ownerEmail: u.email || "",
+            ownerName: u.name || "ALPHA User",
+            updatedAt: new Date().toISOString()
+          }, { merge: true }).catch(() => {});
+        }
+      } catch (e) {}
+      return code;
+    }
+    const seed = ((u.name || u.email) || "ALP").replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3).padEnd(3, "X");
     const rand = Math.floor(1000 + Math.random() * 8999);
     code = "ALP-" + seed + rand;
     localStorage.setItem(INV_CODE_KEY, code);
@@ -7348,6 +7618,115 @@ document.addEventListener("DOMContentLoaded", function() {
     }).catch(() => {});
   }
 
+
+  // ===== STRICT ACCOUNT ISOLATION + REAL INVITE CODE VERIFICATION =====
+  const PERSONAL_KEYS = [
+    "alpha_history",
+    "alpha_streak",
+    "alpha_bookmarks",
+    "alpha_revision",
+    "alpha_target",
+    "alpha_srs_vault_v1",
+    "alpha_saved_exam_v1",
+    "alpha_profile_v1",
+    "alpha_claimed_ranks_v1",
+    "alpha_invite_code",
+    "alpha_invite_count"
+  ];
+  function acctStorageKey(u) {
+    if (!u) return "";
+    return String(u.uid || u.email || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+  }
+  window.__alphaPrepareAccountSession = function (newUser) {
+    try {
+      const nextKey = acctStorageKey(newUser);
+      const prevKey = localStorage.getItem("alpha_active_acct") || "";
+      if (prevKey && nextKey && prevKey !== nextKey) {
+        // Backup previous account's local state before wiping active keys
+        const bak = {};
+        PERSONAL_KEYS.forEach(k => {
+          const v = localStorage.getItem(k);
+          if (v !== null) bak[k] = v;
+        });
+        try { localStorage.setItem("alpha_acct_bak_" + prevKey, JSON.stringify(bak)); } catch (e) {}
+        // Wipe active personal keys so new account starts completely fresh!
+        PERSONAL_KEYS.forEach(k => { localStorage.removeItem(k); });
+        // Restore target account's own local backup if it previously used this device
+        try {
+          const rawBak = localStorage.getItem("alpha_acct_bak_" + nextKey);
+          if (rawBak) {
+            const restore = JSON.parse(rawBak);
+            Object.keys(restore).forEach(k => { localStorage.setItem(k, restore[k]); });
+          }
+        } catch (e) {}
+        // Reset in-memory state immediately
+        if (window.state) {
+          try { window.state.history = JSON.parse(localStorage.getItem("alpha_history") || "[]"); } catch (e) { window.state.history = []; }
+          try { window.state.bookmarks = JSON.parse(localStorage.getItem("alpha_bookmarks") || "[]"); } catch (e) { window.state.bookmarks = []; }
+          try { window.state.streak = JSON.parse(localStorage.getItem("alpha_streak") || '{"count":0,"lastDate":""}'); } catch (e) { window.state.streak = { count: 0, lastDate: "" }; }
+        }
+      }
+      if (nextKey) localStorage.setItem("alpha_active_acct", nextKey);
+      // Reset stale profile/rank/invite UI cleanly and re-sync from Firestore
+      try {
+        const db = window.fbDb;
+        if (db && newUser && newUser.uid) {
+          db.collection("users").doc(newUser.uid).get().then(doc => {
+            if (doc && doc.exists) {
+              const d = doc.data() || {};
+              const prof = {
+                name: d.name || newUser.name || "",
+                bio: d.bio || "Focused. Consistent. Unstoppable.",
+                exam: d.targetExam || "groupd",
+                avatar: d.avatar || "apex",
+                banner: d.banner || "spark"
+              };
+              localStorage.setItem("alpha_profile_v1", JSON.stringify(prof));
+              if (Array.isArray(d.claimedRanks)) {
+                localStorage.setItem("alpha_claimed_ranks_v1", JSON.stringify(d.claimedRanks));
+              }
+              if (d.inviteCode) localStorage.setItem("alpha_invite_code", d.inviteCode);
+              if (typeof d.inviteCount === "number") localStorage.setItem("alpha_invite_count", String(d.inviteCount));
+            }
+            if (typeof window.__alphaRenderProfilePage === "function") window.__alphaRenderProfilePage();
+            if (typeof window.__alphaRenderInviteCard === "function") window.__alphaRenderInviteCard();
+          }).catch(() => {
+            if (typeof window.__alphaRenderProfilePage === "function") window.__alphaRenderProfilePage();
+            if (typeof window.__alphaRenderInviteCard === "function") window.__alphaRenderInviteCard();
+          });
+        } else {
+          if (typeof window.__alphaRenderProfilePage === "function") window.__alphaRenderProfilePage();
+          if (typeof window.__alphaRenderInviteCard === "function") window.__alphaRenderInviteCard();
+        }
+      } catch (e) {}
+    } catch (e) {}
+  };
+
+  window.__alphaVerifyInviteCode = async function (rawCode, selfUid) {
+    const code = String(rawCode || "").trim().toUpperCase();
+    if (!code) return { ok: true, empty: true, code: "" };
+    if (!/^ALP-[A-Z0-9]{4,10}$/.test(code)) {
+      return { ok: false, reason: "Invalid invite code format (example: ALP-SUB8150)." };
+    }
+    const db = window.fbDb;
+    if (!db) {
+      return { ok: false, reason: "Cannot verify invite code right now. Check internet connection or leave it blank." };
+    }
+    try {
+      const snap = await db.collection("inviteCodes").doc(code).get();
+      if (!snap || !snap.exists) {
+        return { ok: false, reason: "Invite code not found! Please check with your friend or leave it blank." };
+      }
+      const owner = snap.data() || {};
+      if (selfUid && owner.ownerUid && owner.ownerUid === selfUid) {
+        return { ok: false, reason: "You cannot use your own invite code." };
+      }
+      return { ok: true, empty: false, code, ownerUid: owner.ownerUid || "" };
+    } catch (e) {
+      return { ok: false, reason: "Could not verify invite code. Please check internet connection or leave it blank." };
+    }
+  };
+
   window.__alphaProcessReferralSignup = function (code, newUid, newEmail) {
     if (!code) return;
     const myCode = localStorage.getItem(INV_CODE_KEY) || "";
@@ -7378,6 +7757,10 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   function applyAmbassadorBanner() {
+    if (!isOwner() && getInviteCount() < 3) {
+      toast("🔒 Invite 3 friends to unlock the ALPHA Ambassador Banner!");
+      return;
+    }
     const hero = byId("pp-hero");
     if (hero) {
       hero.style.background = "linear-gradient(120deg, #0ea5e9, #6366f1, #ec4899, #f59e0b)";
@@ -7438,7 +7821,7 @@ document.addEventListener("DOMContentLoaded", function() {
     syncInviteCountFromFirestore();
     try {
       const p = JSON.parse(localStorage.getItem("alpha_profile_v1") || "{}");
-      if (p.banner === "ambassador") {
+      if (p.banner === "ambassador" && (isOwner() || getInviteCount() >= 3)) {
         const hero = byId("pp-hero");
         if (hero) {
           hero.style.background = "linear-gradient(120deg, #0ea5e9, #6366f1, #ec4899, #f59e0b)";
@@ -7482,6 +7865,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const st = window.state;
     if (st) st.user = userObj;
     try { localStorage.setItem("alpha_user", JSON.stringify(userObj)); } catch (e) {}
+    try { if (typeof window.__alphaPrepareAccountSession === "function") window.__alphaPrepareAccountSession(userObj); } catch (e) {}
     try {
       const db = window.fbDb;
       if (db && userObj.uid) {
@@ -7504,10 +7888,33 @@ document.addEventListener("DOMContentLoaded", function() {
           modal.classList.remove("open");
           if (typeof window.enterHome === "function") window.enterHome();
         };
-        if (applyBtn) applyBtn.onclick = () => {
+        if (applyBtn) applyBtn.onclick = async () => {
           const code = (byId("google-invite-input")?.value || "").trim().toUpperCase();
-          if (code && typeof window.__alphaProcessReferralSignup === "function") {
-            window.__alphaProcessReferralSignup(code, userObj.uid, userObj.email);
+          let errEl = byId("google-invite-err");
+          if (!errEl && modal) {
+            errEl = document.createElement("div");
+            errEl.id = "google-invite-err";
+            errEl.style.cssText = "color:#ef4444;font-size:12.5px;font-weight:700;margin:-6px 0 10px;text-align:center;";
+            const inp = byId("google-invite-input");
+            if (inp && inp.parentNode) inp.parentNode.insertBefore(errEl, inp.nextSibling);
+          }
+          if (errEl) errEl.textContent = "";
+          if (code) {
+            applyBtn.disabled = true;
+            applyBtn.textContent = "Checking code...";
+            const invRes = (typeof window.__alphaVerifyInviteCode === "function")
+              ? await window.__alphaVerifyInviteCode(code, userObj.uid)
+              : { ok: false, reason: "Invite verification unavailable." };
+            applyBtn.disabled = false;
+            applyBtn.textContent = "Apply & Continue →";
+            if (!invRes.ok) {
+              if (errEl) errEl.textContent = invRes.reason || "Invalid invite code.";
+              try { if (window.__alphaSfx) window.__alphaSfx.error(); } catch (e) {}
+              return;
+            }
+            if (typeof window.__alphaProcessReferralSignup === "function") {
+              window.__alphaProcessReferralSignup(code, userObj.uid, userObj.email);
+            }
             try {
               if (window.fbDb && userObj.uid) {
                 window.fbDb.collection("users").doc(userObj.uid).set({ referredBy: code }, { merge: true }).catch(() => {});
@@ -7555,5 +7962,255 @@ document.addEventListener("DOMContentLoaded", function() {
 })();
 </script>
 
+
+<script id="alpha-auth-welcome-voice">
+(function () {
+  // [text, startSec, endSec, target("top" | "bottom")]
+  var PHRASES = [
+    ["Welcome to Alpha.", 0.05, 1.08, "top"],
+    ["Built with passion by Subhajit Paul,", 1.60, 3.57, "top"],
+    ["a 21-year-old boy from Cooch Behar,", 3.99, 6.19, "top"],
+    ["crafted with Gemini AI.", 6.51, 8.02, "top"],
+    ["Sign in,", 8.60, 9.16, "bottom"],
+    ["stay consistent,", 9.41, 10.31, "bottom"],
+    ["conquer your goal, and become the Alpha of your life.", 10.64, 13.12, "bottom"],
+    ["And after using the app,", 13.82, 14.76, "bottom"],
+    ["don't forget to share your review with the developer.", 15.20, 17.33, "bottom"]
+  ];
+  var HIGHLIGHT_WORDS = { "Alpha.": 1, "Alpha": 1, "Subhajit": 1, "Paul,": 1, "Gemini": 1, "AI.": 1 };
+
+  var WORD_LIST = [];
+  var WORD_TIMES = [];
+  var WORD_TARGET = [];
+  PHRASES.forEach(function (ph) {
+    var words = ph[0].split(/\s+/);
+    var start = ph[1];
+    var end = ph[2];
+    var target = ph[3];
+    var weights = words.map(function (w) {
+      var clean = w.replace(/[^a-zA-Z0-9]/g, "");
+      var wt = Math.max(2, clean.length);
+      if (w === "21-year-old") wt += 4;
+      if (w === "AI.") wt += 2.5;
+      return wt + 0.8;
+    });
+    var total = weights.reduce(function (a, b) { return a + b; }, 0);
+    var acc = start;
+    words.forEach(function (w, i) {
+      var span = (weights[i] / total) * (end - start);
+      WORD_LIST.push(w);
+      WORD_TIMES.push(acc);
+      WORD_TARGET.push(target);
+      acc += span;
+    });
+  });
+
+  var TOTAL_DUR = 18.10;
+  var rafId = null;
+  var shownCount = 0;
+  var endedHandled = false;
+  var voiceStarted = false;
+  var closeTimer = null;
+  var clockStart = 0;
+
+  function getCaps() {
+    return {
+      top: document.getElementById("intro-live-caption-top"),
+      bottom: document.getElementById("intro-live-caption-bottom")
+    };
+  }
+
+  function ensureSoundPill() {
+    var p = document.getElementById("intro-sound-pill");
+    if (p) return p;
+    var ov = document.getElementById("user-intro-overlay");
+    if (!ov) return null;
+    p = document.createElement("button");
+    p.id = "intro-sound-pill";
+    p.type = "button";
+    p.textContent = "🔇 Tap for sound";
+    ov.appendChild(p);
+    return p;
+  }
+
+  function hideSoundPill() {
+    var p = document.getElementById("intro-sound-pill");
+    if (p) p.style.display = "none";
+  }
+
+  var WORD_ELS = [];
+
+  function buildPreLayout() {
+    var caps = getCaps();
+    WORD_ELS = [];
+    if (caps.top) caps.top.innerHTML = "";
+    if (caps.bottom) caps.bottom.innerHTML = "";
+    for (var i = 0; i < WORD_LIST.length; i++) {
+      var w = WORD_LIST[i];
+      var box = WORD_TARGET[i] === "bottom" ? caps.bottom : caps.top;
+      if (!box) { WORD_ELS.push(null); continue; }
+      var sp = document.createElement("span");
+      sp.className = "ic-word" + (HIGHLIGHT_WORDS[w] ? " ic-brand" : "");
+      sp.textContent = w;
+      box.appendChild(sp);
+      WORD_ELS.push(sp);
+    }
+  }
+
+  function clearCaption() {
+    if (!WORD_ELS.length) buildPreLayout();
+    for (var i = 0; i < WORD_ELS.length; i++) {
+      if (WORD_ELS[i]) WORD_ELS[i].classList.remove("ic-shown", "ic-current");
+    }
+    shownCount = 0;
+  }
+
+  function finishAndClose() {
+    if (endedHandled) return;
+    endedHandled = true;
+    renderWordsUpTo(WORD_LIST.length, false);
+    hideSoundPill();
+    closeTimer = setTimeout(function () {
+      stopIntroWelcome();
+      if (typeof window.skipUserIntro === "function") {
+        window.skipUserIntro();
+      }
+    }, 650);
+  }
+
+  function stopIntroWelcome() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    hideSoundPill();
+    var va = document.getElementById("user-welcome-voice");
+    if (va) { try { va.pause(); va.currentTime = 0; } catch (e) {} }
+    clearCaption();
+    try { if (window.AlphaAndroid && typeof window.AlphaAndroid.stopSpeak === "function") window.AlphaAndroid.stopSpeak(); } catch (e) {}
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  function renderWordsUpTo(count, showCursor) {
+    if (!WORD_ELS.length) buildPreLayout();
+    if (shownCount > 0 && WORD_ELS[shownCount - 1]) {
+      WORD_ELS[shownCount - 1].classList.remove("ic-current");
+    }
+    while (shownCount < count && shownCount < WORD_ELS.length) {
+      if (WORD_ELS[shownCount]) WORD_ELS[shownCount].classList.add("ic-shown");
+      shownCount++;
+    }
+    if (showCursor && shownCount > 0 && shownCount < WORD_ELS.length && WORD_ELS[shownCount - 1]) {
+      WORD_ELS[shownCount - 1].classList.add("ic-current");
+    }
+  }
+
+  function startSyncLoop() {
+    var va = document.getElementById("user-welcome-voice");
+    var ov = document.getElementById("user-intro-overlay");
+    if (!ov || ov.classList.contains("hidden")) return;
+    clockStart = performance.now();
+
+    function tick() {
+      if (!ov || ov.classList.contains("hidden")) { stopIntroWelcome(); return; }
+      var t;
+      if (va && !va.paused && va.currentTime > 0.01) {
+        t = va.currentTime;
+      } else {
+        t = (performance.now() - clockStart) / 1000;
+      }
+      var idx = 0;
+      for (var i = 0; i < WORD_TIMES.length; i++) {
+        if (t >= WORD_TIMES[i]) idx = i + 1;
+        else break;
+      }
+      if (idx > shownCount) {
+        renderWordsUpTo(idx, true);
+      }
+      if ((va && va.ended) || t >= TOTAL_DUR) {
+        finishAndClose();
+        return;
+      }
+      if (!endedHandled) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startIntroWelcome(forceReplay) {
+    if (voiceStarted && !forceReplay) return;
+    try { if (localStorage.getItem("alpha_sound_on") === "0") return; } catch (e) {}
+    var ov = document.getElementById("user-intro-overlay");
+    var va = document.getElementById("user-welcome-voice");
+    var bg = document.getElementById("user-intro-audio");
+    if (!ov || !va || ov.classList.contains("hidden")) return;
+
+    voiceStarted = true;
+    endedHandled = false;
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    clearCaption();
+    startSyncLoop();
+
+    if (bg) {
+      try {
+        bg.loop = false;
+        bg.currentTime = 0;
+        bg.volume = 0.32;
+        /* music is studio-mixed directly inside intro_welcome.mp3 */
+      } catch (e) {}
+    }
+    va.onended = function () { finishAndClose(); };
+
+    try {
+      va.currentTime = 0;
+      va.volume = 1.0;
+      var pr = va.play();
+      if (pr && typeof pr.then === "function") {
+        pr.then(function () {
+          hideSoundPill();
+          if (bg && bg.paused) {
+            /* music is studio-mixed directly inside intro_welcome.mp3 */
+          }
+        }).catch(function () {
+          var pill = ensureSoundPill();
+          if (pill && !ov.classList.contains("hidden")) {
+            pill.style.display = "inline-block";
+          }
+          var unlock = function () {
+            document.removeEventListener("pointerdown", unlock);
+            document.removeEventListener("touchstart", unlock);
+            if (!ov.classList.contains("hidden") && !endedHandled) {
+              var elapsed = (performance.now() - clockStart) / 1000;
+              try {
+                va.currentTime = Math.min(Math.max(0, elapsed), TOTAL_DUR - 0.5);
+                va.volume = 1.0;
+                va.play().then(hideSoundPill).catch(function () {});
+              } catch (e) {}
+              if (bg && bg.paused) {
+                /* music is studio-mixed directly inside intro_welcome.mp3 */
+              }
+            }
+          };
+          document.addEventListener("pointerdown", unlock, { once: true });
+          document.addEventListener("touchstart", unlock, { once: true });
+          if (pill) pill.onclick = function (ev) { ev.stopPropagation(); unlock(); };
+        });
+      }
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { startIntroWelcome(false); });
+  } else {
+    startIntroWelcome(false);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopIntroWelcome();
+  });
+
+  window.__alphaStartIntroWelcome = startIntroWelcome;
+  window.__alphaStopIntroWelcome = stopIntroWelcome;
+})();
+</script>
 </body>
 </html>
