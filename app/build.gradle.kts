@@ -10,16 +10,36 @@ android {
         applicationId = "com.alpha.examapp"
         minSdk = 24
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
+    }
+
+    val ksPath = System.getenv("ALPHA_KEYSTORE_PATH")
+    val hasPermKey = !ksPath.isNullOrBlank() && file(ksPath).exists()
+
+    signingConfigs {
+        if (hasPermKey) {
+            create("alphaPerm") {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("ALPHA_STORE_PASSWORD") ?: ""
+                keyAlias = System.getenv("ALPHA_KEY_ALIAS") ?: "alpha_key"
+                keyPassword = System.getenv("ALPHA_KEY_PASSWORD") ?: ""
+            }
+        }
     }
 
     buildTypes {
         debug {
             isMinifyEnabled = false
+            if (hasPermKey) {
+                signingConfig = signingConfigs.getByName("alphaPerm")
+            }
         }
         release {
             isMinifyEnabled = false
+            if (hasPermKey) {
+                signingConfig = signingConfigs.getByName("alphaPerm")
+            }
         }
     }
 
