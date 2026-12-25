@@ -2,5 +2,5 @@
   "version": "1.0.4",
   "apkUrl": "https://www.mediafire.com/file/zwev2k5zzqv47qt/ALPHA_v1.0.4.apk/file",
   "forceUpdate": true,
-  "notes": "New welcome voice, music & live captions, improved 3-language TTS symbol reading, permanent direct in-place updates, strict per-account data isolation, and Google Sign-In cloud history sync. (If upgrading from v1.0.3, uninstall the old app once before installing v1.0.4.)"
+  "notes": "Bug fixes, better voice & faster performance. Please uninstall the old app once before installing v1.0.4."
 }
