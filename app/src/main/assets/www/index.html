@@ -5217,6 +5217,10 @@ window.ALPHA_STUDY_MATERIALS = [
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
   function showScreen(id) {
+    if (id !== "screen-exam") {
+      try { if (typeof window.__alphaStopTts === "function") window.__alphaStopTts(); } catch (e) {}
+      try { if (window.AlphaAndroid && typeof window.AlphaAndroid.stopSpeak === "function") window.AlphaAndroid.stopSpeak(); } catch (e) {}
+    }
     ["screen-auth", "screen-home", "screen-exam", "screen-result"].forEach(s => $(s).classList.add("hidden"));
     $(id).classList.remove("hidden");
   }
@@ -5242,6 +5246,7 @@ window.ALPHA_STUDY_MATERIALS = [
   function setLang(code) {
     const wasReading = (typeof window.__alphaIsSpeaking === "function") && window.__alphaIsSpeaking();
     state.lang = code;
+    try { if (window.state) window.state.lang = code; } catch (e) {}
     window.__alphaCurrentLang = code;
     LS.set("alpha_lang", code);
     applyI18n();
@@ -5615,6 +5620,7 @@ window.ALPHA_STUDY_MATERIALS = [
     };
 
     window.__alphaHandleBack = () => {
+      try { if (typeof window.__alphaStopTts === "function") window.__alphaStopTts(); } catch (e) {}
       const cqM = $("alpha-custom-quiz-modal");
       if (cqM && cqM.classList.contains("open")) { cqM.classList.remove("open"); return true; }
       const mstM = $("alpha-mistakes-modal");
@@ -6023,7 +6029,7 @@ window.ALPHA_STUDY_MATERIALS = [
     $("q-subj-badge").textContent = SUBJ_LABELS[q.s] || q.s;
     $("q-orig-badge").textContent = payload.shownLang.toUpperCase();
     $("q-time-live").textContent = `${sess.times[sess.index]}s`;
-    $("q-stem").innerHTML = window.__alphaFormatChem ? window.__alphaFormatChem(payload.q) : payload.q;
+    $("q-stem").innerHTML = (function(t){ try { return window.__alphaFormatChem ? window.__alphaFormatChem(t) : t; } catch(e) { return t; } })(payload.q);
     window.__alphaCurrentQId = q.id || payload.q.slice(0, 48);
     window.__alphaCurrentQObj = q;
     window.__alphaCurrentLang = state.lang;
@@ -6043,7 +6049,7 @@ window.ALPHA_STUDY_MATERIALS = [
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "opt-btn" + (sess.answers[sess.index] === i ? " selected" : "");
-      btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${window.__alphaFormatChem ? window.__alphaFormatChem(opt) : opt}</span>`;
+      btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${(function(t){ try { return window.__alphaFormatChem ? window.__alphaFormatChem(t) : t; } catch(e) { return t; } })(opt)}</span>`;
       btn.onclick = () => {
         sess.answers[sess.index] = i;
         sess.dirty = true;
@@ -6719,7 +6725,7 @@ document.addEventListener("DOMContentLoaded", function() {
 <script src="data/exam_central_2.js"></script>
 <script src="data/exam_central_10.js"></script>
 <script src="data/exam_central_12.js"></script>
-<script src="data/study_materials.js"></script>
+<!-- study_materials.js removed: all 25 PDFs are defined inline above -->
 <script>
 (function() {
   let _uIntroT = null;
@@ -7613,6 +7619,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (window.AlphaAndroid && typeof window.AlphaAndroid.speak === "function") {
       try {
+        if (typeof window.AlphaAndroid.stopSpeak === "function") window.AlphaAndroid.stopSpeak();
         window.AlphaAndroid.speak(built.text, built.lang);
         return;
       } catch {}
@@ -10985,5 +10992,40 @@ document.addEventListener("DOMContentLoaded", function() {
   }, true);
 })();
 </script>
+
+<script id="alpha-global-tts-stop-guard">
+(function() {
+  function killAllTts() {
+    try { if (typeof window.__alphaStopTts === "function") window.__alphaStopTts(); } catch (e) {}
+    try { if (window.AlphaAndroid && typeof window.AlphaAndroid.stopSpeak === "function") window.AlphaAndroid.stopSpeak(); } catch (e) {}
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  window.__alphaKillAllTts = killAllTts;
+
+  document.addEventListener("click", function(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (
+      t.closest(".nav-tab") ||
+      t.closest("[data-tab]") ||
+      t.closest("#btn-back-home") ||
+      t.closest("#btn-exit-exam") ||
+      t.closest("#exit-confirm-yes") ||
+      t.closest("#btn-res-home") ||
+      t.closest("#btn-res-retake") ||
+      t.closest("#alpha-float-back")
+    ) {
+      killAllTts();
+    }
+  }, true);
+
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "hidden") killAllTts();
+  });
+  window.addEventListener("pagehide", killAllTts);
+  window.addEventListener("beforeunload", killAllTts);
+})();
+</script>
+
 </body>
 </html>
