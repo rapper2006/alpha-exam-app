@@ -1,6 +1,8 @@
 {
   "version": "1.0.5",
-  "apkUrl": "#",
   "forceUpdate": true,
-  "notes": "🚧 Notice: App is under maintenance for bug fixes & new updates. Please do not use the app until the new version arrives and the Update button below starts working. Thank you for waiting!"
+  "maintenance": false,
+  "maintenanceNotes": "We are currently upgrading ALPHA with new mock test sets and features. Please check back soon!",
+  "notes": "v1.0.5 Update: 4 new live exams (RRB ALP, RRB Technician, Agniveer Army GD, WB Police — 120 sets / 8,950 Qs), 25 Study Material PDFs with subject counts, smooth solo-alpha intro animation, matched button colors, H2O/CO2 chemical subscripts, and upgraded EN/BN/HI voice reader.",
+  "apkUrl": "PASTE_YOUR_NEW_APK_DOWNLOAD_LINK_HERE"
 }
