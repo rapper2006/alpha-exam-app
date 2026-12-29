@@ -5635,11 +5635,10 @@ window.ALPHA_STUDY_MATERIALS = [
       const shrM = $("share-result-modal");
       if (shrM && shrM.style.display === "flex") { shrM.style.display = "none"; return true; }
       const mntM = $("alpha-maintenance-modal");
-      if (mntM && mntM.style.display === "flex") { return false; }
+      if (mntM && mntM.style.display === "flex") { return true; }
       const updM = $("alpha-update-modal");
       if (updM && updM.style.display === "flex") {
-        if (window.__alphaForceUpdate) { return false; }
-        updM.style.display = "none";
+        if (window.__alphaForceUpdate) { return true; }
         return true;
       }
       const subM = $("submit-confirm-modal");
@@ -6846,7 +6845,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
   <!-- IN-APP UPDATE AVAILABLE MODAL (silent when offline or no newer version) -->
   <!-- DEDICATED MAINTENANCE MODE BLOCKER (controlled by "maintenance": true in version.json) -->
-  <div id="alpha-maintenance-modal" style="position:fixed;inset:0;z-index:12500;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;">
+  <div id="alpha-maintenance-modal" style="position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;">
     <div style="background:#ffffff;color:#0f172a;border-radius:24px;padding:28px 22px;max-width:340px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.45);">
       <div style="display:inline-flex;align-items:center;gap:6px;background:#fef3c7;color:#92400e;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;margin-bottom:14px;">🚧 UNDER MAINTENANCE</div>
       <h2 style="margin:0 0 10px;font-size:1.3rem;font-weight:900;color:#0f172a;">App Under Maintenance</h2>
@@ -6854,7 +6853,7 @@ document.addEventListener("DOMContentLoaded", function() {
       <button type="button" id="alpha-mnt-exit" style="width:100%;padding:13px 16px;border:none;border-radius:14px;background:#0f172a;color:#ffffff;font-size:0.96rem;font-weight:800;cursor:pointer;">Exit App</button>
     </div>
   </div>
-  <div id="alpha-update-modal" style="position:fixed;inset:0;z-index:12000;background:rgba(15,23,42,0.58);display:none;align-items:center;justify-content:center;padding:18px;">
+  <div id="alpha-update-modal" style="position:fixed;inset:0;z-index:99998;background:rgba(15,23,42,0.58);display:none;align-items:center;justify-content:center;padding:18px;">
     <div style="background:#fff;color:#0f172a;border-radius:18px;padding:20px;width:100%;max-width:340px;box-shadow:0 18px 45px rgba(0,0,0,0.3);text-align:center;">
       <div style="display:inline-block;background:#e0e7ff;color:#3b38d6;font-weight:800;font-size:0.75rem;padding:4px 10px;border-radius:999px;margin-bottom:8px;" id="alpha-upd-ver">v1.1.0</div>
       <h3 style="margin:0 0 8px;font-size:1.15rem;font-weight:800;">New Update Available!</h3>
@@ -6896,7 +6895,11 @@ document.addEventListener("DOMContentLoaded", function() {
               try { if (window.history && window.history.length > 1) window.history.go(-window.history.length); } catch (e) {}
               try { window.close(); } catch (e) {}
             };
-            if (mm) mm.style.display = "flex";
+            if (mm) {
+              mm.style.display = "flex";
+              try { document.body.style.overflow = "hidden"; } catch (e) {}
+              mm.onclick = function(ev) { ev.stopPropagation(); ev.preventDefault(); };
+            }
             return;
           }
           if (!data.version || !data.apkUrl) return;
@@ -6914,11 +6917,28 @@ document.addEventListener("DOMContentLoaded", function() {
             laterBtn.style.display = data.forceUpdate ? "none" : "";
             laterBtn.onclick = function() { if (m) m.style.display = "none"; };
           }
-          if (m) m.style.display = "flex";
+          if (m) {
+            m.style.display = "flex";
+            try { document.body.style.overflow = "hidden"; } catch (e) {}
+            m.onclick = function(ev) { if (ev.target === m) { ev.stopPropagation(); ev.preventDefault(); } };
+          }
         })
         .catch(function() { /* silent when offline */ });
     }
     setTimeout(checkUpdate, 2500);
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState === "visible") checkUpdate();
+    });
+    document.addEventListener("keydown", function(ev) {
+      if (ev.key === "Escape" || ev.key === "Backspace") {
+        var mm = document.getElementById("alpha-maintenance-modal");
+        var um = document.getElementById("alpha-update-modal");
+        if ((mm && mm.style.display === "flex") || (um && um.style.display === "flex")) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
+      }
+    }, true);
   })();
   </script>
 
