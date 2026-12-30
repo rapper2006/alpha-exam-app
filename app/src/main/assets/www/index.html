@@ -3974,6 +3974,24 @@ body.dark-mode .inv-code-val { color: #7dd3fc; }
   };
 })();
 </script>
+
+<style id="alpha-compare-en-css">
+#alpha-compare-en-wrap { margin: 8px 0 10px; }
+#alpha-compare-en-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 700; padding: 5px 11px;
+  border-radius: 999px; border: 1px solid rgba(56,189,248,.45);
+  background: rgba(56,189,248,.10); color: #0284c7; cursor: pointer;
+}
+body.dark #alpha-compare-en-btn { color: #7dd3fc; background: rgba(56,189,248,.14); border-color: rgba(56,189,248,.4); }
+#alpha-compare-en-box {
+  margin-top: 7px; padding: 9px 12px; border-radius: 10px;
+  font-size: 13px; line-height: 1.48;
+  background: rgba(15,23,42,.04); border-left: 3px solid #38bdf8; color: inherit;
+}
+body.dark #alpha-compare-en-box { background: rgba(255,255,255,.06); }
+</style>
+
 </head>
 <body>
 <canvas id="alpha-bg-particles" aria-hidden="true"></canvas>
@@ -11014,6 +11032,66 @@ document.addEventListener("DOMContentLoaded", function() {
   });
   window.addEventListener("pagehide", killAllTts);
   window.addEventListener("beforeunload", killAllTts);
+})();
+</script>
+
+
+<script id="alpha-compare-en-js">
+(function () {
+  function syncCompareEn() {
+    var stem = document.getElementById("q-stem");
+    if (!stem) return;
+    var wrap = document.getElementById("alpha-compare-en-wrap");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "alpha-compare-en-wrap";
+      wrap.innerHTML = '<button type="button" id="alpha-compare-en-btn">🌐 Compare EN</button><div id="alpha-compare-en-box" style="display:none;"></div>';
+      stem.parentNode.insertBefore(wrap, stem.nextSibling);
+      wrap.querySelector("#alpha-compare-en-btn").onclick = function () {
+        var box = document.getElementById("alpha-compare-en-box");
+        var btn = document.getElementById("alpha-compare-en-btn");
+        if (!box) return;
+        var open = box.style.display !== "none";
+        box.style.display = open ? "none" : "block";
+        btn.textContent = open ? "🌐 Compare EN" : "✕ Hide EN";
+      };
+    }
+    var q = window.__alphaCurrentQObj;
+    var lang = window.__alphaCurrentLang || "en";
+    var enQ = (q && q.t && q.t.en && q.t.en.q) ? q.t.en.q : "";
+    var box = document.getElementById("alpha-compare-en-box");
+    var btn = document.getElementById("alpha-compare-en-btn");
+    if (lang === "en" || !enQ) {
+      wrap.style.display = "none";
+      if (box) box.style.display = "none";
+      return;
+    }
+    wrap.style.display = "block";
+    if (box) {
+      box.style.display = "none";
+      try {
+        box.innerHTML = window.__alphaFormatChem ? window.__alphaFormatChem(enQ) : enQ;
+      } catch (e) {
+        box.textContent = enQ;
+      }
+    }
+    if (btn) btn.textContent = "🌐 Compare EN";
+  }
+
+  window.__alphaSyncCompareEn = syncCompareEn;
+  var _origSync = window.__alphaSyncBookmark;
+  if (typeof _origSync === "function") {
+    window.__alphaSyncBookmark = function () {
+      var r = _origSync.apply(this, arguments);
+      try { syncCompareEn(); } catch (e) {}
+      return r;
+    };
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest("#lang-toggle, .lang-btn, .palette-btn, #btn-next, #btn-prev, .sec-tab")) {
+      setTimeout(function () { try { syncCompareEn(); } catch (err) {} }, 40);
+    }
+  }, true);
 })();
 </script>
 
