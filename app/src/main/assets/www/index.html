@@ -6207,9 +6207,9 @@ window.ALPHA_STUDY_MATERIALS = [
         qNum: i + 1,
         id: q.id,
         s: q.s,
-        q: q.t[q.orig].q,
-        o: q.t[q.orig].o,
-        orig: q.orig,
+        q: ((q.t && q.t[q.orig]) || (q.t && q.t.en) || (q.t && q.t[Object.keys(q.t)[0]]) || {}).q || "",
+        o: ((q.t && q.t[q.orig]) || (q.t && q.t.en) || (q.t && q.t[Object.keys(q.t)[0]]) || {}).o || [],
+        orig: (q.orig && q.t && q.t[q.orig]) ? q.orig : ((q.t && q.t.en) ? "en" : (Object.keys(q.t || {})[0] || "en")),
         userAns: ans,
         correctAns: q.a,
         status,
@@ -6253,7 +6253,7 @@ window.ALPHA_STUDY_MATERIALS = [
 
     state.history.push(resultObj);
     LS.set("alpha_history", state.history);
-    if (fbDb && state.user?.uid) { fbDb.collection("users").doc(state.user.uid).collection("attempts").doc(resultObj.attemptId).set(resultObj).catch(() => {}); }
+    try { if (fbDb && state.user?.uid) { fbDb.collection("users").doc(state.user.uid).collection("attempts").doc(resultObj.attemptId).set(resultObj).catch(() => {}); } } catch (e) {}
 
     // Memory Revision scheduling (1, 3, 7 days for wrong Qs)
     const now = Date.now();
@@ -6284,7 +6284,7 @@ window.ALPHA_STUDY_MATERIALS = [
     state.activeResult = resultObj;
     window.__alphaLastResult = resultObj;
     state.examSession = null;
-    renderResultDashboard(resultObj);
+    try { renderResultDashboard(resultObj); } catch (e) { console.error("Result render err:", e); }
     showScreen("screen-result");
   }
 
