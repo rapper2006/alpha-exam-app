@@ -4339,8 +4339,8 @@ body.dark-mode .inv-code-val { color: #7dd3fc; }
         <div id="pp-stats" class="pp-stats-grid"></div>
         <div class="pp-card">
           <div class="pp-sec-head">
-            <span class="pp-sec-title">Exam Progress (All 3 Boards)</span>
-            <span id="pp-total-mocks-pill" class="pill pill-accent">0 / 180 Mocks</span>
+            <span class="pp-sec-title">Exam Progress (All 7 Exams)</span>
+            <span id="pp-total-mocks-pill" class="pill pill-accent">0 / 300 Mocks</span>
           </div>
           <div id="pp-board-bars" class="pp-board-bars"></div>
         </div>
@@ -8249,7 +8249,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   ];
 
-  // 7 Bespoke Vector SVG Rank Badges (10 EXP per Mock, 180 Mocks = 1,800 EXP = ALPHA LEGEND)
+  // 7 Bespoke Vector SVG Rank Badges (10 EXP per Mock, 300 Mocks = 3,000 EXP = ALPHA LEGEND)
   const RANKS = [
     {
       id: "spark", name: "ALPHA SPARK", minExp: 0, mocks: 0,
@@ -8257,32 +8257,32 @@ document.addEventListener("DOMContentLoaded", function() {
       svg: `<svg viewBox="0 0 64 64" fill="none"><polygon points="32,5 55,18 55,46 32,59 9,46 9,18" fill="#1e1b4b" stroke="#c7d2fe" stroke-width="2.8"/><path d="M35 15L21 34H32L27 49L43 29H32L35 15Z" fill="#e0e7ff"/><circle cx="15" cy="18" r="2.2" fill="#a5b4fc"/><circle cx="49" cy="46" r="2.2" fill="#a5b4fc"/></svg>`
     },
     {
-      id: "seeker", name: "ALPHA SEEKER", minExp: 100, mocks: 10,
+      id: "seeker", name: "ALPHA SEEKER", minExp: 150, mocks: 15,
       bannerName: "Glacier Mint", grad: "linear-gradient(135deg,#0f766e 0%,#0891b2 55%,#2dd4bf 100%)",
       svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="25" stroke="#99f6e4" stroke-width="2.2" stroke-dasharray="6 4"/><path d="M32 8L52 32L32 56L12 32L32 8Z" fill="#042f2e" stroke="#2dd4bf" stroke-width="3"/><path d="M32 18L42 32L32 46L22 32L32 18Z" fill="#5eead4"/><circle cx="32" cy="32" r="4.5" fill="#ffffff"/></svg>`
     },
     {
-      id: "striker", name: "ALPHA STRIKER", minExp: 250, mocks: 25,
+      id: "striker", name: "ALPHA STRIKER", minExp: 400, mocks: 40,
       bannerName: "Copper Sunset", grad: "linear-gradient(135deg,#ea580c 0%,#f59e0b 58%,#fb7185 100%)",
       svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 5L55 17V36C55 48 44 56 32 60C20 56 9 48 9 36V17L32 5Z" fill="#431407" stroke="#fed7aa" stroke-width="3"/><path d="M18 38L32 17L46 38H37V48H27V38H18Z" fill="#fdba74"/><path d="M23 44H41" stroke="#fff7ed" stroke-width="2.4" stroke-linecap="round"/></svg>`
     },
     {
-      id: "knight", name: "ALPHA KNIGHT", minExp: 500, mocks: 50,
+      id: "knight", name: "ALPHA KNIGHT", minExp: 800, mocks: 80,
       bannerName: "Orchid Royal", grad: "linear-gradient(135deg,#4f46e5 0%,#7c3aed 55%,#c084fc 100%)",
       svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="27" stroke="#e9d5ff" stroke-width="1.8" stroke-dasharray="4 6"/><path d="M32 6L53 15V31C53 45 43 54 32 58C21 54 11 45 11 31V15L32 6Z" fill="#2e1065" stroke="#d8b4fe" stroke-width="3"/><path d="M32 15L41 27L36 46H28L23 27L32 15Z" fill="#c4b5fd"/><path d="M22 30H42" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/></svg>`
     },
     {
-      id: "blaze", name: "ALPHA BLAZE", minExp: 850, mocks: 85,
+      id: "blaze", name: "ALPHA BLAZE", minExp: 1400, mocks: 140,
       bannerName: "Neon Coral", grad: "linear-gradient(135deg,#be185d 0%,#e11d48 50%,#fb923c 100%)",
       svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 4L56 17L50 48L32 60L14 48L8 17L32 4Z" fill="#500724" stroke="#fda4af" stroke-width="3"/><path d="M32 13C39 23 45 29 45 38C45 46 39 51 32 51C25 51 19 46 19 38C19 31 23 27 26 23C27 28 30 30 32 28C34 24 32 18 32 13Z" fill="#fde047"/><circle cx="32" cy="40" r="4" fill="#fff7ed"/></svg>`
     },
     {
-      id: "phantom", name: "ALPHA PHANTOM", minExp: 1300, mocks: 130,
+      id: "phantom", name: "ALPHA PHANTOM", minExp: 2100, mocks: 210,
       bannerName: "Aurora Prism", grad: "linear-gradient(135deg,#06b6d4 0%,#7c3aed 50%,#ec4899 100%)",
       svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 4L58 22L48 54H16L6 22L32 4Z" fill="#1e1b4b" stroke="#67e8f9" stroke-width="2.8"/><path d="M16 40L21 20L32 30L43 20L48 40H16Z" fill="#f0abfc"/><circle cx="32" cy="14" r="3.5" fill="#fde047"/><circle cx="14" cy="24" r="2" fill="#67e8f9"/><circle cx="50" cy="24" r="2" fill="#f9a8d4"/></svg>`
     },
     {
-      id: "legend", name: "ALPHA LEGEND", minExp: 1800, mocks: 180, legend: true,
+      id: "legend", name: "ALPHA LEGEND", minExp: 3000, mocks: 300, legend: true,
       bannerName: "Imperial Gold", grad: "linear-gradient(135deg,#78350f 0%,#d97706 32%,#facc15 62%,#fef08a 82%,#b45309 100%)",
       svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="29" stroke="#fef08a" stroke-width="2" stroke-dasharray="3 5"/><path d="M6 25L18 31L25 14L32 26L39 14L46 31L58 25L50 47H14L6 25Z" fill="#fde047" stroke="#78350f" stroke-width="2.4"/><path d="M15 51H49L46 57H18L15 51Z" fill="#f59e0b"/><circle cx="32" cy="37" r="5" fill="#78350f"/></svg>`
     }
@@ -8352,7 +8352,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const mocks = qualHist.length;
     const exp = mocks * 10; // Exact rule: 10 EXP per QUALIFIED official exam set (>=30% attempted)!
     let correct = 0, wrong = 0, skipped = 0;
-    const byExam = { groupd: new Set(), ntpc: new Set(), clerkship: new Set() };
+    const byExam = { groupd: new Set(), ntpc: new Set(), clerkship: new Set(), central_1: new Set(), central_2: new Set(), central_10: new Set(), central_12: new Set() };
     qualHist.forEach(h => {
       correct += Number(h.correct || 0);
       wrong += Number(h.wrong || 0);
@@ -8423,7 +8423,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const rawClaimed = owner ? allIds : loadClaimed().filter(id => eligibleIds.includes(id));
     if (!rawClaimed.includes("spark")) rawClaimed.unshift("spark");
     const claimed = rawClaimed;
-    const rankExp = owner ? Math.max(st.exp, 1800) : st.exp;
+    const rankExp = owner ? Math.max(st.exp, 3000) : st.exp;
     const { cur, next, idx, pct } = getRankInfo(rankExp);
     const avObj = AVATARS.find(a => a.id === p.avatar) || AVATARS[0];
     const ambUnlocked = owner || (parseInt(localStorage.getItem("alpha_invite_count") || "0", 10) || 0) >= 3;
@@ -8453,7 +8453,7 @@ document.addEventListener("DOMContentLoaded", function() {
           </div>
           <div class="pp-exp-box">
             <div class="pp-exp-row">
-              <span>${st.exp} / ${next ? next.minExp : 1800} EXP (${st.mocks} / 180 Mocks)</span>
+              <span>${st.exp} / ${next ? next.minExp : 3000} EXP (${st.mocks} / 300 Mocks)</span>
               <span>${owner ? "OWNER ACCESS · ALL UNLOCKED" : (next ? `${next.mocks - st.mocks} mocks to ${next.name}` : "MAX RANK")}</span>
             </div>
             <div class="pp-exp-track"><div class="pp-exp-fill" style="width:${pct}%"></div></div>
@@ -8475,21 +8475,26 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     const mocksPill = document.getElementById("pp-total-mocks-pill");
-    if (mocksPill) mocksPill.textContent = `${st.mocks} / 180 Mocks`;
+    if (mocksPill) mocksPill.textContent = `${st.mocks} / 300 Mocks`;
 
     const barsEl = document.getElementById("pp-board-bars");
     if (barsEl) {
       const boards = [
-        { id: "groupd", name: "RRB Group D", color: "#f59e0b" },
-        { id: "ntpc", name: "RRB NTPC (UG) CBT 1", color: "#38bdf8" },
-        { id: "clerkship", name: "WBPSC Clerkship (Part I)", color: "#10b981" }
+        { id: "groupd", name: "RRB Group D", color: "#f59e0b", total: 60 },
+        { id: "ntpc", name: "RRB NTPC (UG) CBT 1", color: "#38bdf8", total: 60 },
+        { id: "clerkship", name: "WBPSC Clerkship (Part I)", color: "#10b981", total: 60 },
+        { id: "central_1", name: "RRB ALP", color: "#facc15", total: 30 },
+        { id: "central_2", name: "RRB Technician", color: "#2dd4bf", total: 30 },
+        { id: "central_10", name: "Agniveer Army GD", color: "#e879f9", total: 40 },
+        { id: "central_12", name: "WB Police Constable / SI", color: "#f472b6", total: 20 }
       ];
       barsEl.innerHTML = boards.map(b => {
         const done = st.byExam[b.id] ? st.byExam[b.id].size : 0;
-        const bp = Math.min(100, Math.round((done / 60) * 100));
+        const tot = b.total || 60;
+        const bp = Math.min(100, Math.round((done / tot) * 100));
         return `
           <div>
-            <div class="pp-bbar-head"><span>${b.name}</span><span>${done} / 60 Sets (${bp}%)</span></div>
+            <div class="pp-bbar-head"><span>${b.name}</span><span>${done} / ${tot} Sets (${bp}%)</span></div>
             <div class="pp-bbar-track"><div class="pp-bbar-fill" style="width:${bp}%;background:${b.color};"></div></div>
           </div>
         `;
@@ -8624,7 +8629,7 @@ document.addEventListener("DOMContentLoaded", function() {
       renderProfilePage();
       try {
         const stNow = computeStats();
-        const rNow = getRankInfo(isOwnerAccount() ? Math.max(stNow.exp, 1800) : stNow.exp).cur;
+        const rNow = getRankInfo(isOwnerAccount() ? Math.max(stNow.exp, 3000) : stNow.exp).cur;
         syncProfileToFirestore(pr, stNow, rNow, isOwnerAccount() ? RANKS.map(r => r.id) : loadClaimed());
       } catch {}
       const sb = document.getElementById("pp-save-btn");
@@ -8638,7 +8643,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const owner = isOwnerAccount();
     const p = loadProf();
     const st = computeStats();
-    const cur = getRankInfo(owner ? Math.max(st.exp, 1800) : st.exp).cur;
+    const cur = getRankInfo(owner ? Math.max(st.exp, 3000) : st.exp).cur;
     const claimed = owner ? RANKS.map(r => r.id) : loadClaimed();
     syncProfileToFirestore(p, st, cur, claimed);
   };
@@ -9031,7 +9036,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const attempted = (snap.answers || []).filter(a => a !== null && a !== undefined).length;
     const exName = ex ? ex.name : (snap.examId || "");
     const rawSet = (snap.setTitle || "Mock Set").trim();
-    const hasDashExam = /\s[—–-]\s/.test(rawSet) || /\b(group\s*d|ntpc|clerkship|rrb|wbpsc)\b/i.test(rawSet);
+    const hasDashExam = /\s[—–-]\s/.test(rawSet) || /\b(group\s*d|ntpc|clerkship|alp|technician|agniveer|army|wb\s*police|wbp|rrb|wbpsc)\b/i.test(rawSet);
     const title = hasDashExam ? rawSet : (exName ? (exName + " — " + rawSet) : rawSet);
     el.innerHTML =
       '<div class="resume-banner-top">' +
@@ -9271,10 +9276,14 @@ document.addEventListener("DOMContentLoaded", function() {
     <div class="cq-field">
       <label>Exam Board</label>
       <div class="cq-chip-row" id="cq-board-row">
-        <button type="button" class="cq-chip active" data-val="all">All 3 Mixed</button>
+        <button type="button" class="cq-chip active" data-val="all">All 7 Mixed</button>
         <button type="button" class="cq-chip" data-val="groupd">RRB Group D</button>
         <button type="button" class="cq-chip" data-val="ntpc">RRB NTPC (UG)</button>
         <button type="button" class="cq-chip" data-val="clerkship">WBPSC Clerkship</button>
+        <button type="button" class="cq-chip" data-val="central_1">RRB ALP</button>
+        <button type="button" class="cq-chip" data-val="central_2">RRB Technician</button>
+        <button type="button" class="cq-chip" data-val="central_10">Agniveer Army GD</button>
+        <button type="button" class="cq-chip" data-val="central_12">WB Police</button>
       </div>
     </div>
 
@@ -9717,8 +9726,8 @@ document.addEventListener("DOMContentLoaded", function() {
   };
 
   function shareText(code) {
-    return "🚀 Preparing for RRB Group D, NTPC (UG) or WBPSC Clerkship?\n" +
-           "Try ALPHA Mock Test App — 18,000+ MCQs, EN/বাংলা/हिन्दी, Voice Reader & Live Analytics!\n" +
+    return "🚀 Preparing for RRB Group D, NTPC, ALP, Technician, Agniveer GD, WB Police or WBPSC Clerkship?\n" +
+           "Try ALPHA Mock Test App — 26,950+ MCQs (300 Mock Sets), EN/বাংলা/हिन्दी, Voice Reader & Live Analytics!\n" +
            "📲 Download App: " + APP_DL_URL + "\n" +
            "🎁 Use my Invite Code: " + code + " during Sign Up!";
   }
@@ -10158,7 +10167,7 @@ document.addEventListener("DOMContentLoaded", function() {
     return "";
   }
   function buildMsg(url) {
-    return "🚀 Preparing for RRB Group D, NTPC (UG) or WBPSC Clerkship?\nTry ALPHA Mock Test App — 18,000+ MCQs, EN / বাংলা / हिन्दी, Voice Reader & Live Analytics!\n📲 Download Latest App:\n" + url;
+    return "🚀 Preparing for RRB Group D, NTPC, ALP, Technician, Agniveer GD, WB Police or WBPSC Clerkship?\nTry ALPHA Mock Test App — 26,950+ MCQs (300 Mock Sets), EN / বাংলা / हिन्दी, Voice Reader & Live Analytics!\n📲 Download Latest App:\n" + url;
   }
   function byId(id) { return document.getElementById(id); }
   function toast(msg) {
@@ -10189,7 +10198,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (tgBtn) tgBtn.onclick = async () => {
       const url = await getLatestUrl();
       if (!url) { toast("Latest download link is being updated. Try again soon!"); return; }
-      window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("Try ALPHA Mock Test App — 18,000+ MCQs, EN / বাংলা / हिन्दी!"), "_blank", "noopener");
+      window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("Try ALPHA Mock Test App — 26,950+ MCQs across 7 Exams, EN / বাংলা / हिन्दी!"), "_blank", "noopener");
       modal.classList.remove("open");
     };
     const copyBtn = byId("btn-share-copy");
@@ -10853,6 +10862,7 @@ document.addEventListener("DOMContentLoaded", function() {
   var closeTimer = null;
   var rafId = null;
   var isActive = false;
+  var lastLaunchTs = 0;
 
   function getAudio() {
     return document.getElementById("alpha-mat-welcome-audio");
@@ -10870,29 +10880,6 @@ document.addEventListener("DOMContentLoaded", function() {
     } catch (e) {}
     try {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    } catch (e) {}
-  }
-
-  function speakFallbackTts() {
-    try {
-      if (window.AlphaAndroid && typeof window.AlphaAndroid.speak === "function") {
-        window.AlphaAndroid.speak(SPEAK_TEXT, "en");
-        return;
-      }
-    } catch (e) {}
-    try {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(SPEAK_TEXT);
-        u.lang = "en-IN";
-        u.rate = 0.96;
-        u.pitch = 1.0;
-        var voices = window.speechSynthesis.getVoices() || [];
-        var pick = voices.find(function (v) { return (v.lang || "").toLowerCase() === "en-in"; })
-                || voices.find(function (v) { return (v.lang || "").toLowerCase().startsWith("en"); });
-        if (pick) u.voice = pick;
-        window.speechSynthesis.speak(u);
-      }
     } catch (e) {}
   }
 
@@ -10917,7 +10904,13 @@ document.addEventListener("DOMContentLoaded", function() {
     }, 340);
   }
 
+  window.__alphaStopMaterialsVoice = stopVoice;
+
   window.__alphaShowMaterialsIntro = function () {
+    var nowTs = Date.now();
+    if (isActive || (nowTs - lastLaunchTs) < 1000) return;
+    lastLaunchTs = nowTs;
+
     var el = document.getElementById("alpha-mat-intro-splash");
     var typedEl = document.getElementById("alpha-mat-typed");
     var cursorEl = document.getElementById("alpha-mat-cursor");
@@ -10934,7 +10927,7 @@ document.addEventListener("DOMContentLoaded", function() {
     el.classList.add("open");
     isActive = true;
 
-    // Play real crisp welcome voice MP3 (with TTS fallback if blocked)
+    // Play ONLY the single intro-matched Aoede MP3 (no duplicate robotic TTS fallback)
     var audio = getAudio();
     var audioPlaying = false;
     if (audio) {
@@ -10943,18 +10936,14 @@ document.addEventListener("DOMContentLoaded", function() {
         var pr = audio.play();
         if (pr && typeof pr.then === "function") {
           pr.then(function () { audioPlaying = true; })
-            .catch(function () { speakFallbackTts(); });
+            .catch(function () { /* Keep silent instead of triggering duplicate TTS voice */ });
         } else {
           audioPlaying = true;
         }
-      } catch (e) {
-        speakFallbackTts();
-      }
-    } else {
-      speakFallbackTts();
+      } catch (e) {}
     }
 
-    // Type text character-by-character synced directly to voice playback!
+    // Type text character-by-character synced directly to voice playback
     var startTs = performance.now();
     function tick(now) {
       if (!isActive) return;
@@ -10983,13 +10972,6 @@ document.addEventListener("DOMContentLoaded", function() {
       closeSplash();
     };
   };
-
-  document.addEventListener("click", function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('[data-tab="materials"]') : null;
-    if (t) {
-      window.__alphaShowMaterialsIntro();
-    }
-  }, true);
 })();
 </script>
 
