@@ -6012,7 +6012,7 @@ window.ALPHA_STUDY_MATERIALS = [
 
     showScreen("screen-exam");
     try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch {}
-    $("exam-header-title").textContent = ex.name;
+    $("exam-header-title").textContent = (setObj && (setObj.isDrill || setObj.isSrsDrill) && setObj.title) ? setObj.title : ex.name;
     renderLangBars();
     renderQuestion();
     renderSectionBar();
@@ -7711,7 +7711,8 @@ document.addEventListener("DOMContentLoaded", function() {
     qs.forEach((q, i) => {
       const ans = sess.answers[i];
       if (ans === null) return;
-      const qid = q.id || (q.t && q.t[q.orig] ? q.t[q.orig].q.slice(0, 48) : ("Q_" + i));
+      const origKey = (q.orig && q.t && q.t[q.orig]) ? q.orig : ((q.t && q.t.en) ? "en" : (q.t ? Object.keys(q.t)[0] : "en"));
+      const qid = q.id || (origKey && q.t && q.t[origKey] ? q.t[origKey].q.slice(0, 48) : ("Q_" + i));
       const correct = (ans === q.a);
       const existing = map.get(qid);
 
@@ -7721,7 +7722,7 @@ document.addEventListener("DOMContentLoaded", function() {
           examId: resultObj.examId || "groupd",
           s: q.s || "GA",
           t: q.t,
-          orig: q.orig || "en",
+          orig: origKey,
           a: q.a,
           stage: 0,
           streak: 0,
@@ -7793,8 +7794,14 @@ document.addEventListener("DOMContentLoaded", function() {
     if (startBtn && due.length > 0) {
       startBtn.onclick = () => launchCustomDrill(
         (filterExam !== "all" ? filterExam : (due[0] && due[0].examId) || "groupd"),
-        (filterExam !== "all" ? (ALPHA_EXAM_LABELS[filterExam] + " — Mistake Vault") : "Mistake Vault Review"),
-        due.slice(0, 20).map(x => ({ id: x.id, s: x.s, t: x.t, orig: x.orig, a: x.a })),
+        (filterExam !== "all" ? ((ALPHA_EXAM_LABELS[filterExam] || filterExam) + " — Mistake Vault") : "Mistake Vault (Mixed Exams)"),
+        due.slice(0, 20).map(x => ({
+          id: x.id,
+          s: x.s,
+          t: x.t,
+          orig: (x.orig && x.t && x.t[x.orig]) ? x.orig : ((x.t && x.t.en) ? "en" : (x.t ? Object.keys(x.t)[0] : "en")),
+          a: x.a
+        })),
         true
       );
     }
@@ -7805,7 +7812,8 @@ document.addEventListener("DOMContentLoaded", function() {
       return;
     }
     listEl.innerHTML = preview.map(item => {
-      const txt = (item.t && item.t[item.orig] && item.t[item.orig].q) || "Question";
+      const langKey = (item.orig && item.t && item.t[item.orig]) ? item.orig : ((item.t && item.t.en) ? "en" : (item.t ? Object.keys(item.t)[0] : ""));
+      const txt = (langKey && item.t && item.t[langKey] && item.t[langKey].q) || "Question";
       const isDue = !item.mastered && item.nextDue <= now;
       const daysLeft = Math.max(1, Math.ceil((item.nextDue - now) / DAY_MS));
       const badge = isDue ? "DUE NOW" : `In ${daysLeft}d (Stage ${STAGE_DAYS[item.stage] || 1}d)`;
